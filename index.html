@@ -2,112 +2,239 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070908">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a09">
 <title>আল-জাজিরা পাঞ্জাবী টেইলার্স | মাপ ও হিসাবের খাতা</title>
+<link rel="manifest" href="./manifest.json">
 <style>
 :root{
- --bg:#080b0a;--ink:#f3f7f4;--muted:#9aa9a1;--green:#58d3a6;--green2:#184738;
- --gold:#e5c46b;--line:#222c27;--card:#111614;--panel:#141a18;--red:#e0524a;
- --shadow:0 14px 30px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.35);
+ --bg:#060c0a;--ink:#f8fafc;--muted:#c4d8ce;
+ --gold:#fbbf24;--gold2:#d97706;
+ --emerald:#10b981;--emerald2:#047857;
+ --coral:#fb7185;--coral2:#be123c;
+ --sky:#38bdf8;--sky2:#0284c7;
+ --violet:#c084fc;--violet2:#6d28d9;
+ --lime:#a3e635;--lime2:#4d7c0f;
+ --card:#101d18;--line:#2d4a3f;
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 15% 0%,#1a2420 0,#0b0f0d 45%,#060807 100%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#050706 0%,#0f1d18 52%,#1b352c 100%);color:#fff;padding:22px 17px 26px;border-radius:0 0 30px 30px;border-bottom:1px solid rgba(229,196,107,.28);box-shadow:0 14px 34px rgba(0,0,0,.65)}
-header:before,header:after{content:"";position:absolute;border:1px solid rgba(229,196,107,.16);border-radius:50%;pointer-events:none}
-header:before{width:230px;height:230px;right:-60px;top:-120px}
-header:after{width:150px;height:150px;right:25px;top:-90px}
-.top{position:relative;z-index:1;max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:900;font-size:20px;letter-spacing:.35px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-.sub{font-size:11px;color:var(--gold);letter-spacing:.7px;margin-top:4px}
+body{
+ margin:0;
+ background:
+  radial-gradient(circle at 12% 0%,rgba(16,185,129,.28) 0,transparent 42%),
+  radial-gradient(circle at 88% 8%,rgba(251,191,36,.20) 0,transparent 40%),
+  radial-gradient(circle at 50% 100%,rgba(56,189,248,.16) 0,transparent 48%),
+  linear-gradient(180deg,#091410 0%,#050908 100%);
+ color:var(--ink);
+ font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;
+ min-height:100vh;
+ padding-bottom:112px;
+ font-size:15px;
+}
+
+#lockScreen{
+ position:fixed;inset:0;z-index:999;
+ background:
+  radial-gradient(circle at 50% 14%,rgba(251,191,36,.24) 0,transparent 44%),
+  radial-gradient(circle at 18% 85%,rgba(16,185,129,.32) 0,transparent 48%),
+  radial-gradient(circle at 85% 80%,rgba(56,189,248,.18) 0,transparent 45%),
+  linear-gradient(165deg,#0b1c16 0%,#050908 75%);
+ display:flex;align-items:center;justify-content:center;padding:20px;
+ backdrop-filter:blur(10px)
+}
+.lock-box{
+ position:relative;overflow:hidden;
+ width:min(395px,100%);
+ background:linear-gradient(165deg,rgba(26,48,39,.95),rgba(8,15,12,.98));
+ border:1.5px solid rgba(253,224,71,.65);
+ border-radius:34px;padding:34px 24px 26px;text-align:center;
+ box-shadow:0 28px 70px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12) inset,0 0 45px rgba(251,191,36,.14)
+}
+.lock-box::before{content:"";position:absolute;top:-70px;left:50%;transform:translateX(-50%);width:240px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.25),transparent 70%);pointer-events:none}
+.lock-avatar-wrap{position:relative;width:126px;height:126px;margin:0 auto 16px}
+.lock-avatar-wrap::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:linear-gradient(135deg,#fef08a,#10b981,#38bdf8,#f59e0b);z-index:0;opacity:.9}
+.lock-photo{position:relative;z-index:1;width:126px;height:126px;border-radius:50%;object-fit:cover;object-position:58% 18%;border:3.5px solid #0b1c16;box-shadow:0 14px 28px rgba(0,0,0,.75);background:#121b17}
+.lock-icon{position:relative;z-index:1;width:126px;height:126px;border-radius:50%;display:grid;place-items:center;font-size:36px;font-weight:950;color:#111827;background:linear-gradient(160deg,#fde68a,#d97706);border:3.5px solid #0b1c16}
+.lock-badge{position:absolute;z-index:2;right:-2px;bottom:2px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:linear-gradient(180deg,#fef08a,#d97706);color:#111827;border:3px solid #0c1d16;box-shadow:0 6px 14px rgba(0,0,0,.65)}
+.lock-box h2{margin:0 0 4px;font-size:22px;font-weight:950;color:#fff;letter-spacing:.2px}
+.lock-tag{display:inline-block;font-size:12px;font-weight:800;color:#a7f3d0;background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.35);padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.lock-box p{margin:0 0 16px;font-size:14px;color:#fde68a;font-weight:700}
+.pin-input{width:100%;padding:15px;text-align:center;font-size:32px;letter-spacing:14px;font-weight:900;border:2px solid rgba(253,224,71,.65);border-radius:20px;background:#050b09;color:#fde047;outline:none;margin-bottom:12px;box-shadow:0 5px 0 #020504 inset}
+.lock-err{color:#fda4af;font-size:14px;min-height:22px;margin-bottom:10px;font-weight:800}
+
+header{
+ position:relative;overflow:hidden;
+ background:linear-gradient(135deg,#04392b 0%,#0b5c45 48%,#1d4ed8 140%);
+ padding:20px 16px 24px;border-radius:0 0 32px 32px;
+ border-bottom:2px solid rgba(251,191,36,.55);
+ box-shadow:0 14px 34px rgba(0,0,0,.65)
+}
+.top{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:22px;font-weight:950;color:#fff;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sub{font-size:13px;color:#fde68a;font-weight:700;margin-top:4px}
 .header-badges{display:flex;align-items:center;gap:10px}
-.logo{width:50px;height:50px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#f1d99a,#9d7327);color:#0b130f;font-size:18px;font-weight:900;box-shadow:0 7px 16px rgba(0,0,0,.6)}
-.owner-avatar{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--gold);box-shadow:0 6px 16px rgba(0,0,0,.75);background:#121815;cursor:pointer}
-.wrap{max-width:960px;margin:18px auto;padding:0 13px 36px}
+.owner-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:58% 18%;border:2.5px solid #fde047;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.btn-3d-lock{background:linear-gradient(180deg,#fef08a 0%,#f59e0b 55%,#d97706 100%);color:#111827;border:1px solid rgba(255,255,255,.45);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:900;box-shadow:0 5px 0 #78350f,0 10px 18px rgba(0,0,0,.35);cursor:pointer}
+.btn-3d-lock:active{transform:translateY(4px);box-shadow:0 1px 0 #78350f}
+
+.wrap{max-width:960px;margin:16px auto;padding:0 14px}
 .hidden{display:none!important}
-.muted{color:var(--muted);font-size:12px}
-.hint{font-size:11.5px;color:var(--muted);line-height:1.6}
+.muted{color:var(--muted);font-size:13px}
 
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#151c19,#0d1210);border:1px solid #24302a;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
-.stat b{font-size:25px;color:var(--gold);display:block}.stat span{font-size:12px;color:var(--muted)}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-button,.filebtn{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-size:12px;font-weight:850;cursor:pointer;transition:transform .15s,filter .15s,box-shadow .15s}
-button:active,.filebtn:active{transform:translateY(2px);filter:brightness(.94)}
-.primary{background:linear-gradient(145deg,#e0483f,#991612);color:#fff;box-shadow:0 4px 0 #5b0c09,0 8px 16px rgba(153,22,18,.35)}
-.secondary{background:linear-gradient(145deg,#252d29,#171d1a);color:var(--gold);border:1px solid rgba(229,196,107,.32);box-shadow:0 4px 0 #090c0a,0 8px 14px rgba(0,0,0,.4)}
-.danger{background:linear-gradient(145deg,#b5322b,#6e1410);color:#ffe8e6;box-shadow:0 4px 0 #3f0a08,0 8px 14px rgba(0,0,0,.45)}
-.gold{background:linear-gradient(145deg,#f0d484,#b78b31);color:#111412;border:1px solid #f5df9c;box-shadow:0 4px 0 #6b4e14,0 8px 14px rgba(0,0,0,.45);display:inline-flex;align-items:center}
-.wa{background:linear-gradient(145deg,#22b55c,#0f6b35);color:#fff;box-shadow:0 4px 0 #083d1e,0 8px 15px rgba(15,107,53,.35)}
-.search{width:100%;padding:14px 15px;border:1px solid #26322c;border-radius:14px;font:inherit;background:#101513;color:var(--ink);outline:none;margin-bottom:13px;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
-.search::placeholder,input::placeholder,textarea::placeholder{color:#6f8077}
-.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(229,196,107,.16)}
-.card,.panel{background:linear-gradient(145deg,#141a17,#0d1210);border:1px solid #222d28;border-radius:19px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
-.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.name{font-size:17px;font-weight:850;color:#fff}.meta{font-size:12px;color:var(--muted);margin-top:4px}
-.pill{font-size:11px;background:rgba(229,196,107,.14);color:var(--gold);border:1px solid rgba(229,196,107,.35);border-radius:20px;padding:5px 9px;white-space:nowrap}
-.cardbuttons{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.cardbuttons button{padding:9px 13px}
-.section-title{font-weight:850;color:var(--gold);margin:12px 0 7px;font-size:14px;display:flex;align-items:center;gap:8px}
-.section-title:before{content:"";width:4px;height:17px;border-radius:5px;background:linear-gradient(#f2d98e,#9e7322)}
-label{font-size:11.5px;font-weight:750;color:#b6c6bd;display:block;margin:8px 0 4px}
-input,textarea,select{width:100%;padding:10px 11px;border:1px solid #26332d;border-radius:11px;background:#0b0f0d;font:inherit;font-size:14px;outline:none;color:var(--ink);box-shadow:inset 0 2px 5px rgba(0,0,0,.55)}
-textarea{min-height:58px;resize:vertical;line-height:1.45}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.field{margin-bottom:7px}.measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.measure{background:linear-gradient(145deg,#181f1b,#111613);border:1px solid rgba(229,196,107,.28);padding:7px;border-radius:13px}
-.measure input{background:#090c0b;padding:8px;color:#fff}
-.shop-card{position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(229,196,107,.34);box-shadow:var(--shadow);background:linear-gradient(145deg,#161c19,#0b0e0d);padding:20px 18px}
-.shop-head{display:flex;align-items:center;gap:12px}
-.shop-at{width:46px;height:46px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:950;font-size:17px;border:2px solid var(--gold);flex:0 0 auto}
-.shop-name{font-size:18px;font-weight:950;color:#fff;line-height:1.2}
-.shop-prop{font-size:12px;color:var(--gold);margin-top:3px}
-.shop-addr{font-size:12.5px;color:#c2d0c8;line-height:1.55;margin-top:12px}
-.shop-foot{margin-top:14px}
-.detailrow{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid #1f2924;font-size:14px}
-.detailrow:last-child{border:0}.detailrow b{color:var(--gold)}
-.choice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.choice-grid.compact{grid-template-columns:repeat(5,minmax(0,1fr))}
-.choice{display:flex;align-items:center;justify-content:center;gap:4px;background:#161d19;border:1px solid #2b3832;color:#dce7e1;border-radius:10px;padding:7px 4px;font-size:11.5px;font-weight:850;white-space:nowrap;cursor:pointer;user-select:none}
-.choice:has(input:checked){border-color:var(--gold);background:linear-gradient(145deg,#c9382f,#851611);color:#fff}
-.choice input{width:15px;height:15px;min-width:15px;accent-color:var(--gold);margin:0;box-shadow:none;cursor:pointer}
-.choice span{pointer-events:none}
-.selected-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.selected-tag{background:rgba(88,211,166,.14);color:var(--green);border:1px solid rgba(88,211,166,.35);border-radius:20px;padding:5px 10px;font-size:12px;font-weight:800}
-.selected-tag.gold-tag{background:rgba(229,196,107,.15);color:var(--gold);border-color:rgba(229,196,107,.38)}
-.note{white-space:pre-wrap;background:#0b0f0d;border:1px solid #222c27;color:#e7efe9;border-radius:12px;padding:13px;line-height:1.7;font-size:14px;min-height:45px}
+.btn-3d{
+ position:relative;overflow:hidden;
+ border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:15px 16px;
+ font:inherit;font-size:15px;font-weight:900;cursor:pointer;
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;
+ text-decoration:none;
+}
+.btn-3d::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 52%);pointer-events:none}
+.btn-3d:hover{filter:brightness(1.06)}
+.btn-3d:active{transform:translateY(5px)}
+.btn-mini{padding:10px 12px;font-size:13px;border-radius:14px}
 
-.ledger-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.ledger-menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-.ledger-menu button{background:#121715;color:var(--ink);border:1px solid #24302a;text-align:left;min-height:88px;padding:14px;box-shadow:var(--shadow)}
-.ledger-menu .mi{font-size:20px;display:block;margin-bottom:6px}
-.ledger-menu b{display:block;font-size:14px;color:var(--gold)}
-.ledger-menu small{color:var(--muted);font-size:11px;font-weight:400}
-.filelabel{display:block;text-align:center;background:#1b231f;color:var(--gold);border:1px solid rgba(229,196,107,.3);border-radius:10px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;margin-top:8px}
+.b-coral{background:linear-gradient(180deg,#ff758f 0%,#e11d48 62%,#9f1239 100%);color:#fff;box-shadow:0 6px 0 #680b26,0 14px 24px rgba(225,29,72,.36)}
+.b-coral:active{box-shadow:0 1px 0 #680b26}
+.b-gold{background:linear-gradient(180deg,#fef08a 0%,#f59e0b 62%,#b45309 100%);color:#111827;box-shadow:0 6px 0 #78350f,0 14px 24px rgba(245,158,11,.34)}
+.b-gold:active{box-shadow:0 1px 0 #78350f}
+.b-emerald{background:linear-gradient(180deg,#4ade80 0%,#059669 62%,#065f46 100%);color:#fff;box-shadow:0 6px 0 #022c22,0 14px 24px rgba(16,185,129,.34)}
+.b-emerald:active{box-shadow:0 1px 0 #022c22}
+.b-sky{background:linear-gradient(180deg,#7dd3fc 0%,#0284c7 62%,#0369a1 100%);color:#062033;box-shadow:0 6px 0 #082f49,0 14px 24px rgba(56,189,248,.34)}
+.b-sky:active{box-shadow:0 1px 0 #082f49}
+.b-violet{background:linear-gradient(180deg,#d8b4fe 0%,#9333ea 62%,#581c87 100%);color:#fff;box-shadow:0 6px 0 #3b0764,0 14px 24px rgba(147,51,234,.36)}
+.b-violet:active{box-shadow:0 1px 0 #3b0764}
+.b-lime{background:linear-gradient(180deg,#bef264 0%,#65a30d 62%,#3f6212 100%);color:#102203;box-shadow:0 6px 0 #1a2e05,0 14px 24px rgba(132,204,22,.3)}
+.b-lime:active{box-shadow:0 1px 0 #1a2e05}
+.b-dark{background:linear-gradient(180deg,#2a473c 0%,#162620 65%,#0e1915 100%);color:#fde68a;border:1.5px solid rgba(251,191,36,.42);box-shadow:0 6px 0 #060b09}
+.b-dark:active{box-shadow:0 1px 0 #060b09}
+
+.block-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:14px 0}
+.block-tile{position:relative;overflow:hidden;border-radius:26px;padding:20px 14px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;border:1.5px solid rgba(255,255,255,.32);font:inherit}
+.block-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 50%);pointer-events:none}
+.block-tile:hover{filter:brightness(1.06)}
+.block-tile:active{transform:translateY(5px)}
+.block-tile .ico{font-size:34px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.block-tile b{font-size:17.5px;font-weight:950}
+.block-tile small{font-size:12.5px;opacity:.95;font-weight:700}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:linear-gradient(165deg,#193128 0%,#0d1914 100%);border:1.5px solid rgba(251,191,36,.32);border-radius:22px;padding:14px 10px;text-align:center;box-shadow:0 8px 0 #060c09}
+.stat b{font-size:24px;font-weight:950;display:block;color:#fde047}
+.stat.g{border-color:rgba(52,211,153,.4)}.stat.g b{color:#4ade80}
+.stat.s{border-color:rgba(125,211,252,.4)}.stat.s b{color:#7dd3fc}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:700}
+
+.home-conv{background:linear-gradient(160deg,rgba(19,43,35,.95),rgba(9,19,15,.98));border:1.5px solid rgba(56,189,248,.48);border-radius:22px;padding:12px 14px;margin:12px 0;box-shadow:0 6px 0 #060c09}
+.home-conv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13.5px;font-weight:900;color:#7dd3fc}
+.home-conv-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.home-conv input{padding:10px 12px;font-size:15px;font-weight:850;text-align:center;border-radius:14px}
+.home-conv-eq{font-weight:950;color:#fde047;font-size:18px}
+
+.search{width:100%;padding:16px 18px;border:2px solid #2f5244;border-radius:20px;font-size:16px;font-weight:700;background:#0a1310;color:#fff;outline:none;margin:10px 0;box-shadow:0 4px 0 #050908 inset}
+.search:focus{border-color:#fde047;box-shadow:0 0 0 3px rgba(251,191,36,.18)}
+
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
+.chip{background:linear-gradient(180deg,#1a3027,#101d18);color:#d1fae5;border:1.5px solid #325748;border-radius:18px;padding:10px 15px;font-size:14px;font-weight:850;white-space:nowrap;cursor:pointer;box-shadow:0 4px 0 #060b09}
+.chip.active{background:linear-gradient(180deg,#fef08a,#d97706);color:#111827;border-color:#fff}
+
+.card,.panel{background:linear-gradient(165deg,#162b23 0%,#0c1713 100%);border:1.5px solid rgba(52,211,153,.24);border-radius:26px;padding:16px;margin-bottom:14px;box-shadow:0 8px 0 #060c09}
+.cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.name{font-size:20px;font-weight:950;color:#fff}
+.meta{font-size:13.5px;color:var(--muted);margin-top:4px;font-weight:600}
+.badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pill{font-size:12px;font-weight:900;background:rgba(251,191,36,.18);color:#fde68a;border:1px solid rgba(251,191,36,.48);border-radius:14px;padding:4px 10px}
+.st{font-size:12.5px;font-weight:900;border-radius:14px;padding:5px 11px}
+.st-new{background:#0369a1;color:#e0f2fe}.st-cut{background:#b45309;color:#fef3c7}.st-sew{background:#6d28d9;color:#f3e8ff}.st-ready{background:#047857;color:#d1fae5}.st-done{background:#334155;color:#f1f5f9}
+
+.cardbuttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.cardbuttons .btn-3d{padding:12px 8px;font-size:14px;border-radius:16px}
+
+.sec{font-size:17px;font-weight:950;color:#fde047;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+label{font-size:14px;font-weight:850;color:#d1fae5;display:block;margin:10px 0 5px}
+input,textarea,select{width:100%;padding:13px 14px;border:2px solid #2e5042;border-radius:16px;background:#08100d;color:#fff;font:inherit;font-size:16px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#fde047}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.measure{background:linear-gradient(160deg,#162922,#0d1814);border:1.5px solid rgba(251,191,36,.38);border-radius:18px;padding:10px}
+.measure label{margin:0 0 5px;font-size:13.5px;color:#fde68a}
+.measure input{padding:11px;font-size:17px;font-weight:800;text-align:center}
+
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice-grid.compact{grid-template-columns:repeat(3,1fr)}
+.choice{background:linear-gradient(180deg,#192e26,#101d18);border:2px solid #305546;border-radius:16px;padding:12px 8px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #060b09}
+.choice:has(input:checked){background:linear-gradient(180deg,#fb7185,#be123c);border-color:#fda4af;color:#fff}
+.choice input{width:18px;height:18px;accent-color:#fde047}
+
+.quick-notes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.qchip{background:linear-gradient(180deg,#059669,#064e3b);color:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:14px;padding:9px 12px;font-size:13px;font-weight:850;cursor:pointer;box-shadow:0 3px 0 #022c22}
+
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{background:rgba(16,185,129,.22);color:#6ee7b7;border:1px solid rgba(16,185,129,.45);border-radius:14px;padding:6px 12px;font-size:13.5px;font-weight:850}
+.tag.g{background:rgba(251,191,36,.22);color:#fde68a;border-color:rgba(251,191,36,.45)}
+.drow{display:flex;justify-content:space-between;padding:11px 4px;border-bottom:1px solid #223b31;font-size:16px}
+.drow b{color:#fde047}
+.note{background:#08100d;border:1.5px solid #2a493c;border-radius:16px;padding:14px;font-size:15.5px;line-height:1.7;white-space:pre-wrap}
+
+.person{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:linear-gradient(160deg,#13241d,#0c1511);border:1.5px solid #2d4e40;margin:10px 0;cursor:pointer;box-shadow:0 5px 0 #060b09}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(160deg,#10b981,#047857);color:#fde047;display:grid;place-items:center;font-size:22px;font-weight:950;overflow:hidden;flex-shrink:0;border:2px solid rgba(251,191,36,.5)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:58% 18%}
+.pinfo{flex:1;min-width:0}.pinfo b{display:block;font-size:17px;color:#fff}.pinfo small{color:var(--muted);font-size:13px}
+.pbal{font-size:14.5px;font-weight:950;text-align:right}.pos{color:#4ade80}.neg{color:#fb7185}
+.balancebox{background:linear-gradient(160deg,#0c1a15,#070e0b);border:2px solid rgba(52,211,153,.4);border-radius:20px;padding:16px;margin-top:12px}
+.balancebox strong{font-size:28px;display:block;margin-top:4px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{padding:12px 9px;border-bottom:1px solid #20392f;font-size:13.5px;text-align:left;vertical-align:top}th{color:#fde047;background:#12221b}
+.empty{text-align:center;color:var(--muted);padding:24px 10px;font-size:15px}
+.filelabel{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#2c4b3f,#162620);color:#fde047;border:1.5px solid rgba(251,191,36,.5);border-radius:18px;padding:13px;font-size:14px;font-weight:900;cursor:pointer;margin-top:10px;box-shadow:0 5px 0 #060b09}
 .filelabel input{display:none}
-.peoplehead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-.person{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #222d28;background:#0f1412;border-radius:13px;margin:8px 0;cursor:pointer}
-.person-row-actions{display:flex;gap:6px;flex-shrink:0}
-.person-row-actions button{padding:7px 10px;font-size:11px}
-.avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#1d352c;color:var(--gold);display:grid;place-items:center;font-weight:800;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.pinfo{flex:1;min-width:0}.pinfo b{display:block;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pinfo small{font-size:11px;color:var(--muted)}
-.pbal{font-size:12px;font-weight:800;text-align:right}.pos{color:var(--green)}.neg{color:#ff7b74}
-.detailhead{display:flex;align-items:center;gap:12px}.detailhead .avatar{width:58px;height:58px;flex-basis:58px}.detailhead h2{margin:0 0 4px;color:#fff}.detailhead p{margin:0;color:var(--muted);font-size:12px}
-.balancebox{margin-top:12px;background:#0b110e;border:1px solid #26342e;padding:14px;border-radius:13px}
-.balancebox small{color:var(--muted)}.balancebox strong{display:block;font-size:23px;margin-top:5px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.full{grid-column:1/-1}
-.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #1e2823;font-size:12px}th{background:#121815;color:var(--gold)}
-.empty{text-align:center;color:var(--muted);padding:20px 8px;font-size:13px}
-.wide{width:100%;margin-top:10px}
-footer{text-align:center;color:#6f7f77;font-size:11px;padding:18px}
-@media(max-width:600px){.ledger-stats{grid-template-columns:1fr 1fr}.ledger-stats .stat:last-child{grid-column:1/-1}.ledger-menu{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.full{grid-column:auto}.person{flex-wrap:wrap}.person-row-actions{width:100%;justify-content:flex-end}}
-@media(max-width:520px){.choice-grid.compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:430px){.formgrid,.measure-grid{grid-template-columns:1fr 1fr}.brand{font-size:17px}.owner-avatar,.logo{width:44px;height:44px}}
-@media print{header,.actions,.search,.cardbuttons,.no-print,footer{display:none!important}body{background:#fff;color:#000}.wrap{margin:0;max-width:none}.panel,.card,.shop-card{background:#fff;color:#000;border:1px solid #ccc;box-shadow:none;break-inside:avoid}}
+
+.mini-backup-row{display:flex;justify-content:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+
+.book-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0 12px}
+.book-tab{border:1.5px solid #325748;border-radius:16px;padding:10px 4px;background:linear-gradient(180deg,#162821,#0d1713);color:#d1fae5;font-size:11.5px;font-weight:900;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 4px 0 #060b09}
+.book-tab span:first-child{font-size:18px}
+.book-tab.active{background:linear-gradient(180deg,#fef08a,#d97706);color:#111827;border-color:#fff}
+.book-entry{background:#08100d;border:1.5px solid #2c4d3f;border-radius:18px;padding:13px;margin:10px 0;text-align:left}
+.book-entry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.book-entry b{color:#fff;font-size:16px}
+.book-amt{color:#4ade80;font-weight:950;font-size:16px;white-space:nowrap}
+.book-entry p{margin:6px 0 10px;color:#cbd5e1;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+
+.note-item{background:#08100d;border:1.5px solid #2c4d3f;border-radius:18px;padding:13px;margin:10px 0;text-align:left}
+.note-item b{color:#fde68a;font-size:16px;display:block}
+.note-item p{margin:6px 0 10px;color:#e2e8f0;white-space:pre-wrap;line-height:1.55}
+footer{text-align:center;color:#93b0a2;font-size:12.5px;padding:18px 8px}
+
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(8,16,13,.96);backdrop-filter:blur(14px);border-top:2px solid rgba(251,191,36,.45);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 8px calc(10px + env(safe-area-inset-bottom))}
+.nav-btn{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 4px;background:linear-gradient(180deg,#1c332a,#101d18);color:#d1fae5;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #060b09}
+.nav-btn span:first-child{font-size:22px}
+.nav-btn.active{background:linear-gradient(180deg,#fef08a,#d97706);color:#111827;border-color:#fff;box-shadow:0 4px 0 #78350f}
+
+@media(max-width:600px){.book-tabs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.formgrid,.measure-grid,.choice-grid.compact{grid-template-columns:1fr 1fr}}
+@media print{#lockScreen,.bottom-nav,header,.block-grid,.search,.filter-row,.cardbuttons,.no-print,footer{display:none!important}body{background:#fff;color:#000;padding:0}.panel,.card{background:#fff;color:#000;border:1px solid #ccc;box-shadow:none}}
 </style>
 </head>
 <body>
+
+<div id="lockScreen">
+ <form class="lock-box" onsubmit="unlockApp(event)">
+  <div class="lock-avatar-wrap">
+   <img id="lockPhoto" class="lock-photo hidden" alt="Owner Lock Photo">
+   <div id="lockFallback" class="lock-icon">AT</div>
+   <div class="lock-badge" title="পিন লক">🔐</div>
+  </div>
+  <h2>আল-জাজিরা পাঞ্জাবী টেইলার্স</h2>
+  <div class="lock-tag">প্রোঃ সাজু আহমেদ · বন্দর বাজার, সিলেট</div>
+  <p>লক খুলতে ৪ ডিজিটের পিন দিন</p>
+  <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" autofocus>
+  <div id="lockErr" class="lock-err"></div>
+  <button class="btn-3d b-gold" type="submit" style="width:100%;padding:17px;font-size:18px">🔓 আনলক করুন</button>
+  <label class="filelabel" style="margin-top:12px">🖼 ছবি বদলান<input type="file" accept="image/*" onchange="handleOwnerPhoto(event)"></label>
+ </form>
+</div>
+
+<div id="appShell" class="hidden">
 <header>
  <div class="top">
   <div>
@@ -115,11 +242,11 @@ footer{text-align:center;color:#6f7f77;font-size:11px;padding:18px}
    <div class="sub">প্রোঃ সাজু আহমেদ · ০১৭৯৭-১৬১৩৬৪</div>
   </div>
   <div class="header-badges">
-   <label for="ownerPhotoInput" title="ছবি বদলাতে ক্লিক করুন">
+   <button class="btn-3d-lock" type="button" onclick="lockApp()">🔒 লক</button>
+   <label for="ownerPhotoInput" title="ছবি বদলান">
     <img id="ownerAvatar" class="owner-avatar hidden" alt="Owner Photo">
    </label>
    <input id="ownerPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleOwnerPhoto(event)">
-   <div class="logo">AT</div>
   </div>
  </div>
 </header>
@@ -128,356 +255,393 @@ footer{text-align:center;color:#6f7f77;font-size:11px;padding:18px}
  <section id="home">
   <div class="stats">
    <div class="stat"><b id="totalCount">০</b><span>মোট কাস্টমার</span></div>
-   <div class="stat"><b id="todayCount">০</b><span>আজ যোগ করা হয়েছে</span></div>
+   <div class="stat g"><b id="readyCount">০</b><span>রেডি / ডেলিভারড</span></div>
+   <div class="stat s"><b id="todayCount">০</b><span>আজকের এন্ট্রি</span></div>
   </div>
-  <div class="actions">
-   <button class="primary" type="button" onclick="newCustomer()">＋ নতুন </button>
-   <button class="gold" type="button" onclick="openLedgerApp()">📒 হিসাবের পাতা</button>
-   <button class="secondary" type="button" onclick="exportData()">⬇ ব্যাকআপ নিন</button>
-   <label class="filebtn secondary" for="importFile">⬆ ব্যাকআপ ফিরিয়ে আনুন</label>
-   <input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)">
-   <label class="filebtn secondary" for="ownerPhotoInput">🖼 ছবি সেট করুন</label>
+
+  <div class="block-grid">
+   <button class="block-tile b-coral" type="button" onclick="newCustomer()"><span class="ico">✂️</span><b>নতুন মাপ</b><small>কাস্টমার যোগ করুন</small></button>
+   <button class="block-tile b-gold" type="button" onclick="openLedgerApp()"><span class="ico">📒</span><b>হিসাবের পাতা</b><small>পাওনা, সুতা ও চা</small></button>
   </div>
-  <input class="search" id="search" placeholder="🔍 নাম বা মোবাইল নম্বর দিয়ে খুঁজুন..." oninput="renderList()">
+
+  <div class="home-conv">
+   <div class="home-conv-head"><span>📐 গজ ↔ মিটার হিসাব</span><span class="muted">১ গজ = ০.৯১৪৪ মিটার</span></div>
+   <div class="home-conv-grid">
+    <input id="yardInput" type="number" step="0.01" placeholder="গজ" oninput="convertYardToMeter()">
+    <span class="home-conv-eq">⇄</span>
+    <input id="meterInput" type="number" step="0.01" placeholder="মিটার" oninput="convertMeterToYard()">
+   </div>
+  </div>
+
+  <input class="search" id="search" placeholder="🔍 নাম বা মোবাইল দিয়ে খুঁজুন..." oninput="renderList()">
+  <div class="filter-row" id="statusFilters">
+   <button class="chip active" type="button" data-status="all" onclick="setStatusFilter('all',this)">সব</button>
+   <button class="chip" type="button" data-status="new" onclick="setStatusFilter('new',this)">মাপ নেওয়া</button>
+   <button class="chip" type="button" data-status="cut" onclick="setStatusFilter('cut',this)">কাটিং</button>
+   <button class="chip" type="button" data-status="sew" onclick="setStatusFilter('sew',this)">সেলাই</button>
+   <button class="chip" type="button" data-status="ready" onclick="setStatusFilter('ready',this)">রেডি</button>
+   <button class="chip" type="button" data-status="done" onclick="setStatusFilter('done',this)">ডেলিভারড</button>
+  </div>
   <div id="customerList"></div>
+
+  <div class="mini-backup-row no-print">
+   <button class="btn-3d btn-mini b-emerald" type="button" onclick="exportData()">⬇ ব্যাকআপ নিন</button>
+   <label class="btn-3d btn-mini b-sky" for="importFile">⬆ রিস্টোর করুন</label>
+   <input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)">
+  </div>
  </section>
 
  <section id="editor" class="hidden">
-  <div class="actions"><button class="secondary" type="button" onclick="showHome()">← খাতায় ফিরে যান</button></div>
+  <button class="btn-3d b-dark" type="button" style="width:100%;margin-bottom:12px" onclick="showHome()">← খাতায় ফিরে যান</button>
+
   <div class="panel">
-   <h3 id="editorTitle" style="margin:0 0 8px;color:var(--gold)">নতুন</h3>
+   <h3 id="editorTitle" style="margin:0 0 10px;color:#fde047;font-size:21px">নতুন কাস্টমার</h3>
    <form id="customerForm" onsubmit="saveCustomer(event)">
     <div class="formgrid">
-     <div class="field"><input id="name" required placeholder="কাস্টমারের নাম"></div>
-     <div class="field"><input id="phone" inputmode="tel" placeholder="মোবাইল নম্বর"></div>
+     <div><label>কাস্টমারের নাম *</label><input id="name" required placeholder="নাম লিখুন"></div>
+     <div><label>মোবাইল নম্বর</label><input id="phone" inputmode="tel" placeholder="মোবাইল নম্বর"></div>
+     <div><label>অর্ডার স্ট্যাটাস</label><select id="orderStatus">
+      <option value="new">মাপ নেওয়া</option>
+      <option value="cut">কাটিং</option>
+      <option value="sew">সেলাই</option>
+      <option value="ready">রেডি</option>
+      <option value="done">ডেলিভারড</option>
+     </select></div>
+     <div><label>ডেলিভারির তারিখ</label><input id="deliveryDate" type="date"></div>
     </div>
-    <div class="section-title">পোশাক</div>
+
+    <div class="sec">👔 পোশাক</div>
     <div class="choice-grid">
      <label class="choice"><input type="checkbox" id="wearPunjabi"> <span>পাঞ্জাবি</span></label>
      <label class="choice"><input type="checkbox" id="wearJubba"> <span>জুব্বা</span></label>
      <label class="choice"><input type="checkbox" id="wearPajama"> <span>পায়জামা</span></label>
      <label class="choice"><input type="checkbox" id="wearSalwar"> <span>সেলোয়ার</span></label>
     </div>
-    <div class="section-title">কলার ও বোতাম (টিক চিহ্ন)</div>
+
+    <div class="sec">🔘 কলার ও বোতাম</div>
     <div class="choice-grid compact">
      <label class="choice"><input type="checkbox" id="optKotiCollar"> <span>কটি কলার</span></label>
-     <label class="choice"><input type="checkbox" id="optBenCollar"> <span>বেন কলার </span></label>
+     <label class="choice"><input type="checkbox" id="optBenCollar"> <span>বেন কলার</span></label>
      <label class="choice"><input type="checkbox" id="optBtn3"> <span>৩ বোতাম</span></label>
      <label class="choice"><input type="checkbox" id="optBtn4"> <span>৪ বোতাম</span></label>
      <label class="choice"><input type="checkbox" id="optBtn6"> <span>৬ বোতাম</span></label>
     </div>
-    <div class="section-title">পাঞ্জাবি / জুব্বা</div>
+
+    <div class="sec">📏 পাঞ্জাবি / জুব্বা মাপ</div>
     <div class="measure-grid" id="punjabiFields"></div>
-    <div class="section-title">পায়জামা / সেলোয়ার</div>
+
+    <div class="sec">📐 পায়জামা / সেলোয়ার মাপ</div>
     <div class="measure-grid" id="pajamaFields"></div>
-    <div class="section-title">নোট</div>
-    <div class="field"><textarea id="notes" placeholder="অতিরিক্ত কথা লিখুন..."></textarea></div>
-    <button class="primary" type="submit" style="width:100%">✓ মাপ সেভ করুন</button>
+
+    <div class="sec">📝 নোট ও কুইক টেমপ্লেট</div>
+    <div class="quick-notes">
+     <button class="qchip" type="button" onclick="appendQuickNote('সাইট পকেটে চেইন')">+ সাইট পকেটে চেইন</button>
+     <button class="qchip" type="button" onclick="appendQuickNote('শার্ট কলার')">+ শার্ট কলার</button>
+     <button class="qchip" type="button" onclick="appendQuickNote('মিডিয়াম লোউজ')">+ মিডিয়াম লোউজ</button>
+     <button class="qchip" type="button" onclick="appendQuickNote('সোয়া ইঞ্চি')">+ সোয়া ইঞ্চি</button>
+     <button class="qchip" type="button" onclick="appendQuickNote('দেড় ইঞ্চি')">+ দেড় ইঞ্চি</button>
+     <button class="qchip" type="button" onclick="appendQuickNote('এক ইঞ্চি')">+ এক ইঞ্চি</button>
+    </div>
+    <div style="margin-top:8px"><textarea id="notes" placeholder="অতিরিক্ত কথা লিখুন..."></textarea></div>
+    <button class="btn-3d b-coral" type="submit" style="width:100%;margin-top:14px;padding:17px;font-size:17px">✓ মাপ সেভ করুন</button>
    </form>
   </div>
  </section>
 
  <section id="detail" class="hidden">
-  <div class="actions no-print"><button class="secondary" type="button" onclick="showHome()">← খাতায় ফিরে যান</button></div>
+  <button class="btn-3d b-dark" type="button" style="width:100%;margin-bottom:12px" onclick="showHome()">← খাতায় ফিরে যান</button>
   <div class="panel" id="detailContent"></div>
-  <div class="actions no-print">
-   <button class="wa" type="button" id="waBtn">💬 WhatsApp-এ সম্পূর্ণ মাপ শেয়ার</button>
-   <button class="primary" type="button" id="editBtn">✎ এডিট / সংশোধন</button>
-   <button class="secondary" type="button" onclick="window.print()">🖨 প্রিন্ট</button>
-   <button class="danger" type="button" id="deleteBtn">মুছে ফেলুন</button>
+  <div class="block-grid no-print">
+   <button class="block-tile b-sky" type="button" id="cardPngBtn"><span class="ico">🖼</span><b>রঙিন কার্ড</b><small>PNG ডাউনলোড</small></button>
+   <button class="block-tile b-emerald" type="button" id="waBtn"><span class="ico">💬</span><b>WhatsApp</b><small>মাপ পাঠান</small></button>
+   <button class="block-tile b-gold" type="button" id="editBtn"><span class="ico">✎</span><b>এডিট</b><small>সংশোধন করুন</small></button>
+   <button class="block-tile b-coral" type="button" id="deleteBtn"><span class="ico">🗑</span><b>মুছুন</b><small>স্থায়ী ডিলিট</small></button>
   </div>
+  <button class="btn-3d b-violet no-print" type="button" style="width:100%" onclick="window.print()">🖨 প্রিন্ট করুন</button>
  </section>
 
  <section id="ledgerSection" class="hidden">
-  <div class="actions no-print">
-   <button class="secondary" type="button" onclick="showHome()">← মাপের খাতায় ফিরে যান</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px" class="no-print">
+   <button class="btn-3d b-dark" type="button" onclick="showHome()">← মাপের খাতা</button>
    <span class="pill" id="ledgerToday"></span>
   </div>
 
   <div id="homePage">
-   <div class="ledger-stats">
-    <div class="stat"><span class="muted">আমার মোট পাওনা</span><b id="receivable">৳ ০</b></div>
-    <div class="stat"><span class="muted">আমার মোট দেনা</span><b id="payable">৳ ০</b></div>
-    <div class="stat"><span class="muted">মোট ব্যক্তি</span><b id="peopleCount">০ জন</b></div>
+   <div class="stats">
+    <div class="stat g"><b id="receivable">৳ ০</b><span>মোট পাওনা</span></div>
+    <div class="stat"><b id="payable">৳ ০</b><span>মোট দেনা</span></div>
+    <div class="stat s"><b id="peopleCount">০ জন</b><span>মোট ব্যক্তি</span></div>
    </div>
-   <div class="ledger-menu">
-    <button type="button" onclick="showLedgerPage('addPage')"><span class="mi">➕</span><b>নতুন ব্যক্তি যোগ</b><small>নাম, নম্বর ও ছবি সংরক্ষণ</small></button>
-    <button type="button" onclick="showLedgerPage('peoplePage')"><span class="mi">👥</span><b>সকল ব্যক্তির হিসাব</b><small>কাস্টমার ও লেনদেন দেখুন</small></button>
-    <button type="button" onclick="showLedgerPage('backupPage')"><span class="mi">💾</span><b>ডাটা ব্যাকআপ</b><small>হিসাব ডাউনলোড / ফিরিয়ে আনুন</small></button>
-    <button type="button" onclick="showLedgerPage('aboutPage')"><span class="mi">🏪</span><b>দোকানের তথ্য</b><small>ALL ZAZIRA TAILORS</small></button>
+   <div class="block-grid">
+    <button class="block-tile b-coral" type="button" onclick="showLedgerPage('addPage')"><span class="ico">➕</span><b>নতুন ব্যক্তি</b><small>নাম ও ছবি</small></button>
+    <button class="block-tile b-gold" type="button" onclick="showLedgerPage('peoplePage')"><span class="ico">👥</span><b>সকল হিসাব</b><small>লেনদেন দেখুন</small></button>
+    <button class="block-tile b-emerald" type="button" onclick="showLedgerPage('booksPage')"><span class="ico">📚</span><b>আলাদা হিসাবের বই</b><small>সুতা, চা ও খরচ</small></button>
+    <button class="block-tile b-violet" type="button" onclick="showLedgerPage('aboutPage')"><span class="ico">🏪</span><b>দোকানের তথ্য</b><small>নোটবুক ও তথ্য</small></button>
    </div>
+   <div class="mini-backup-row no-print">
+    <button class="btn-3d btn-mini b-lime" type="button" onclick="backupLedger()">⬇ ব্যাকআপ নিন</button>
+    <label class="btn-3d btn-mini b-sky">⬆ রিস্টোর করুন<input type="file" accept=".json,application/json" class="hidden" onchange="restoreLedger(event)"></label>
+   </div>
+  </div>
+
+  <div id="booksPage" class="panel hidden">
+   <button class="btn-3d b-dark" type="button" style="width:100%" onclick="goLedgerHome()">← হিসাবের হোম</button>
+   <div class="sec">📚 আলাদা আলাদা হিসাবের খাতা</div>
+   <div class="book-tabs" id="bookTabs">
+    <button class="book-tab active" type="button" data-book="thread" onclick="selectBook('thread',this)"><span>🧵</span><span>সুতার দোকান</span></button>
+    <button class="book-tab" type="button" data-book="tea" onclick="selectBook('tea',this)"><span>☕</span><span>চায়ের হিসাব</span></button>
+    <button class="book-tab" type="button" data-book="trim" onclick="selectBook('trim',this)"><span>🔘</span><span>বোতাম/বকরম</span></button>
+    <button class="book-tab" type="button" data-book="bill" onclick="selectBook('bill',this)"><span>⚡</span><span>ভাড়া/বিদ্যুৎ</span></button>
+    <button class="book-tab" type="button" data-book="personal" onclick="selectBook('personal',this)"><span>🔒</span><span>ব্যক্তিগত</span></button>
+   </div>
+
+   <div class="balancebox" style="margin-top:0;margin-bottom:12px">
+    <small id="bookTitleLabel" class="muted">সুতার দোকান — মোট হিসাব</small>
+    <strong id="bookTotal" style="color:#4ade80">৳ ০</strong>
+   </div>
+
+   <div class="formgrid">
+    <div><label>তারিখ</label><input type="date" id="bookDate"></div>
+    <div><label>টাকা *</label><input type="number" id="bookAmount" min="0" step="0.01" placeholder="টাকার পরিমাণ"></div>
+   </div>
+   <label>দোকান / আইটেমের নাম *</label>
+   <input id="bookItem" placeholder="যেমন: সাদা সুতা রিল / সকালের চা-নাস্তা">
+   <label>বিস্তারিত লেখা / নোট</label>
+   <textarea id="bookNote" placeholder="বাকি, পরিশোধ, কোয়ালিটি বা যেকোনো কথা লিখে রাখুন..."></textarea>
+   <div class="block-grid">
+    <button class="btn-3d b-emerald" type="button" onclick="addBookEntry()">✓ খাতায় লিখুন</button>
+    <button class="btn-3d b-sky" type="button" onclick="copyBookSummary()">📋 হিসাব কপি</button>
+   </div>
+   <div id="bookEntriesList"></div>
   </div>
 
   <div id="addPage" class="panel hidden">
-   <button class="secondary" type="button" onclick="goLedgerHome()">← হিসাবের হোমে ফিরুন</button>
-   <h3 style="color:var(--gold);margin:10px 0 6px">নতুন ব্যক্তি যোগ করুন</h3>
+   <button class="btn-3d b-dark" type="button" style="width:100%" onclick="goLedgerHome()">← হিসাবের হোম</button>
+   <h3 style="color:#fde047;font-size:20px">নতুন ব্যক্তি যোগ করুন</h3>
    <label>ব্যক্তির নাম *</label><input id="personName" placeholder="নাম লিখুন">
-   <label>মোবাইল নম্বর</label><input id="phone" inputmode="tel" placeholder="মোবাইল নম্বর">
+   <label>মোবাইল নম্বর</label><input id="personPhone" inputmode="tel" placeholder="মোবাইল নম্বর">
    <label>ঠিকানা</label><input id="address" placeholder="ঠিকানা লিখুন">
-   <label>প্রোফাইল ছবি</label><label class="filelabel">📷 ছবি নির্বাচন করুন<input id="newPhoto" type="file" accept="image/*"></label>
-   <button class="primary wide" type="button" onclick="addPerson()">ব্যক্তি সংরক্ষণ করুন</button>
+   <label class="filelabel">📷 প্রোফাইল ছবি নির্বাচন করুন<input id="newPhoto" type="file" accept="image/*"></label>
+   <button class="btn-3d b-emerald" type="button" style="width:100%;margin-top:14px" onclick="addPerson()">✓ ব্যক্তি সংরক্ষণ করুন</button>
   </div>
 
   <div id="peoplePage" class="panel hidden">
-   <button class="secondary" type="button" onclick="goLedgerHome()">← হিসাবের হোমে ফিরুন</button>
-   <div class="peoplehead" style="margin-top:10px"><h3 style="margin:0;color:var(--gold)">সকল ব্যক্তির হিসাব</h3><span class="hint" id="shownCount"></span></div>
-   <input id="ledgerSearch" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন..." oninput="renderPeople()">
+   <button class="btn-3d b-dark" type="button" style="width:100%" onclick="goLedgerHome()">← হিসাবের হোম</button>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><h3 style="margin:0;color:#fde047;font-size:20px">সকল ব্যক্তির হিসাব</h3><span class="pill" id="shownCount"></span></div>
+   <input class="search" id="ledgerSearch" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন..." oninput="renderPeople()">
    <div id="peopleList"></div>
   </div>
 
   <div id="detailPage" class="hidden">
-   <button class="secondary" type="button" onclick="showLedgerPage('peoplePage')">← সকল ব্যক্তির তালিকা</button>
-   <div class="panel" style="margin-top:10px">
-    <div class="detailhead">
-     <div class="avatar" id="detailAvatar"></div>
-     <div style="flex:1;min-width:0"><h2 id="personTitle"></h2><p id="personInfo"></p></div>
-     <button class="secondary" type="button" onclick="editPerson()">✎</button>
-    </div>
-    <div class="balancebox"><small id="balanceLabel"></small><strong id="balance"></strong></div>
-   </div>
+   <button class="btn-3d b-dark" type="button" style="width:100%;margin-bottom:12px" onclick="showLedgerPage('peoplePage')">← সকল ব্যক্তি</button>
    <div class="panel">
-    <h3 style="margin:0 0 8px;color:var(--gold)">＋ নতুন লেনদেন</h3>
-    <div class="grid2">
+    <div style="display:flex;align-items:center;gap:12px">
+     <div class="avatar" id="detailAvatar"></div>
+     <div style="flex:1;min-width:0"><h2 id="personTitle" style="margin:0;font-size:21px"></h2><p id="personInfo" class="muted" style="margin:4px 0 0"></p></div>
+     <button class="btn-3d b-gold" type="button" style="padding:12px" onclick="editPerson()">✎</button>
+    </div>
+    <div class="balancebox"><small id="balanceLabel" class="muted"></small><strong id="balance"></strong></div>
+   </div>
+
+   <div class="panel">
+    <h3 style="margin:0 0 8px;color:#fde047;font-size:19px">＋ নতুন লেনদেন</h3>
+    <div class="formgrid">
      <div><label>তারিখ</label><input type="date" id="date"></div>
      <div><label>সময়</label><input type="time" id="time"></div>
-     <div class="full"><label>কার কাছে / কে টাকা পাবে?</label><select id="type">
-      <option value="plus">আমি তার কাছ থেকে টাকা পাবো</option>
-      <option value="minus">সে আমার কাছ থেকে টাকা পাবে</option>
-      <option value="debt">আমি তার কাছে টাকা পাবো না — আমি তাকে টাকা দেব</option>
-      <option value="paid">আমি তাকে টাকা পরিশোধ করেছি (আমার দেনা কমবে)</option>
-     </select></div>
-     <div class="full"><label>টাকার পরিমাণ *</label><input type="number" id="amount" min="0.01" step="0.01" placeholder="টাকার পরিমাণ"></div>
-     <div class="full"><label>বিবরণ</label><input id="note" placeholder="যেমন: পাঞ্জাবি সেলাই / অগ্রিম / কাপড়"></div>
     </div>
-    <button class="primary wide" type="button" onclick="addTransaction()">লেনদেন সংরক্ষণ করুন</button>
+    <label>কার কাছে / কে টাকা পাবে?</label>
+    <select id="type">
+     <option value="plus">আমি তার কাছ থেকে টাকা পাবো</option>
+     <option value="minus">সে আমার কাছ থেকে টাকা পাবে</option>
+     <option value="debt">আমি তার কাছে টাকা পাবো না — আমি তাকে টাকা দেব</option>
+     <option value="paid">আমি তাকে টাকা পরিশোধ করেছি (আমার দেনা কমবে)</option>
+    </select>
+    <label>টাকার পরিমাণ *</label><input type="number" id="amount" min="0.01" step="0.01" placeholder="টাকার পরিমাণ">
+    <label>বিবরণ / নোট</label><input id="note" placeholder="যেমন: পাঞ্জাবি সেলাই / অগ্রিম / কাপড়ের হিসাব">
+    <button class="btn-3d b-coral" type="button" style="width:100%;margin-top:14px" onclick="addTransaction()">✓ লেনদেন সংরক্ষণ</button>
    </div>
+
    <div class="panel">
-    <h3 style="margin:0 0 8px;color:var(--gold)">📋 লেনদেনের ইতিহাস</h3>
-    <div class="tablewrap"><table><thead><tr><th>তারিখ ও সময়</th><th>হিসাবের ধরন</th><th>টাকা</th><th>অ্যাকশন</th></tr></thead><tbody id="history"></tbody></table></div>
+    <h3 style="margin:0 0 8px;color:#fde047;font-size:19px">📋 লেনদেনের ইতিহাস</h3>
+    <div class="tablewrap"><table><thead><tr><th>তারিখ ও সময়</th><th>ধরন</th><th>বিবরণ</th><th>টাকা</th><th>অ্যাকশন</th></tr></thead><tbody id="history"></tbody></table></div>
     <div id="historyEmpty" class="empty hidden">এখনো কোনো লেনদেন নেই।</div>
-    <div class="actions">
-     <button class="wa" type="button" onclick="shareLedgerWhatsApp()">WhatsApp</button>
-     <button class="secondary" type="button" onclick="printPerson()">প্রিন্ট / PDF</button>
-     <button class="danger" type="button" onclick="deletePerson()">মুছুন</button>
+    <div class="block-grid no-print">
+     <button class="btn-3d b-emerald" type="button" onclick="shareLedgerWhatsApp()">💬 WhatsApp</button>
+     <button class="btn-3d b-sky" type="button" onclick="printPerson()">🖨 প্রিন্ট / PDF</button>
     </div>
+    <button class="btn-3d b-coral no-print" type="button" style="width:100%" onclick="deletePerson()">🗑 ব্যক্তি মুছুন</button>
    </div>
   </div>
 
   <div id="backupPage" class="panel hidden">
-   <button class="secondary" type="button" onclick="goLedgerHome()">← হিসাবের হোমে ফিরুন</button>
-   <h3 style="color:var(--gold);margin:10px 0 6px">ডাটা ব্যাকআপ ও রিস্টোর</h3>
-   <p class="hint">আপনার সব ব্যক্তির তথ্য, প্রোফাইল ছবি এবং লেনদেন একসঙ্গে JSON ফাইলে সংরক্ষণ হবে।</p>
-   <button class="primary wide" type="button" onclick="backupLedger()">⬇ সম্পূর্ণ হিসাব ডাউনলোড</button>
+   <button class="btn-3d b-dark" type="button" style="width:100%" onclick="goLedgerHome()">← হিসাবের হোম</button>
+   <h3 style="color:#fde047;font-size:20px">ডাটা ব্যাকআপ ও রিস্টোর</h3>
+   <p class="muted">নিয়মিত ব্যাকআপ ডাউনলোড করে Drive বা WhatsApp-এ রাখুন।</p>
+   <button class="btn-3d b-emerald" type="button" style="width:100%" onclick="backupLedger()">⬇ সম্পূর্ণ হিসাব ডাউনলোড</button>
    <label class="filelabel">↻ ব্যাকআপ ফাইল নির্বাচন করুন<input type="file" accept=".json,application/json" onchange="restoreLedger(event)"></label>
   </div>
 
   <div id="aboutPage" class="panel hidden" style="text-align:center">
-   <button class="secondary" type="button" onclick="goLedgerHome()" style="float:left">← ফিরুন</button>
-   <div style="clear:both;padding-top:10px">
-    <div class="shop-at" style="margin:auto">AT</div>
-    <h2 style="margin:12px 0 4px;color:#fff">ALL ZAZIRA TAILORS</h2>
-    <p class="hint">Enterprise Business Manager · ১২২ রংমহল টাওয়ার, বন্দর বাজার, সিলেট</p>
-   </div>
+   <button class="btn-3d b-dark" type="button" style="width:100%;margin-bottom:14px" onclick="goLedgerHome()">← ফিরুন</button>
+   <div class="avatar" style="margin:auto;width:78px;height:78px;font-size:28px"><img id="aboutPhoto" alt="Owner Photo"></div>
+   <h2 style="margin:12px 0 4px;font-size:23px">ALL ZAZIRA TAILORS</h2>
+   <p class="muted" style="font-size:15px">প্রোঃ সাজু আহমেদ · ০১৭৯৭-১৬১৩৬৪<br>১২২ রংমহল টাওয়ার নিচতলা, বন্দর বাজার, সিলেট</p>
+
+   <div class="sec">📓 দোকানের ব্যক্তিগত নোটবুক (তাগাদা / কেনাকাটা)</div>
+   <label>শিরোনাম</label>
+   <input id="shopNoteTitle" placeholder="যেমন: বোতাম কেনা / কারিগরের তাগাদা">
+   <label>বিস্তারিত লেখা</label>
+   <textarea id="shopNoteBody" placeholder="যেকোনো জরুরি কথা লিখে রাখুন..."></textarea>
+   <button class="btn-3d b-gold" type="button" style="width:100%;margin-top:10px" onclick="addShopNote()">＋ নোট সেভ করুন</button>
+   <div id="shopNotesList"></div>
   </div>
  </section>
 
- <footer>আল-জাজিরা পাঞ্জাবী টেইলার্স · ১২২ রংমহল টাওয়ার নিচতলা , বন্দর বাজার, সিলেট</footer>
+ <footer>আল-জাজিরা পাঞ্জাবী টেইলার্স · ১২২ রংমহল টাওয়ার নিচতলা, বন্দর বাজার, সিলেট</footer>
 </main>
+
+<nav class="bottom-nav">
+ <button class="nav-btn active" id="navHome" type="button" onclick="showHome()"><span>📒</span><span>মাপ</span></button>
+ <button class="nav-btn" id="navNew" type="button" onclick="newCustomer()"><span>✂️</span><span>নতুন</span></button>
+ <button class="nav-btn" id="navLedger" type="button" onclick="openLedgerApp()"><span>💰</span><span>হিসাব</span></button>
+ <button class="nav-btn" id="navBackup" type="button" onclick="openLedgerBackup()"><span>💾</span><span>ব্যাকআপ</span></button>
+</nav>
+</div>
 <div id="modalRoot"></div>
 
 <script>
 'use strict';
 
-/* ================= কাস্টম কনফার্ম ও নোটিশ মডাল ================= */
-function confirmModal(message, onConfirm){
- const r=document.getElementById('modalRoot');
- r.innerHTML=`<div onclick="if(event.target===this)closeModal()" style="position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:80">
-  <div class="panel" style="width:min(380px,100%);text-align:center">
-   <h3 style="margin:0 0 10px;color:var(--gold)">নিশ্চিত করুন</h3>
-   <p style="margin:0 0 16px;color:#e7efe9;line-height:1.55">${esc(message)}</p>
-   <div style="display:flex;gap:10px;justify-content:center">
-    <button class="secondary" type="button" onclick="closeModal()">বাতিল</button>
-    <button class="danger" type="button" id="confirmOkBtn">হ্যাঁ, মুছুন</button>
-   </div>
-  </div>
- </div>`;
- document.getElementById('confirmOkBtn').onclick=()=>{closeModal();onConfirm();};
-}
-function toastModal(message){
- const r=document.getElementById('modalRoot');
- r.innerHTML=`<div onclick="if(event.target===this)closeModal()" style="position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:16px;z-index:80">
-  <div class="panel" style="width:min(340px,100%);text-align:center">
-   <p style="margin:0 0 14px;color:#fff;font-weight:700">${esc(message)}</p>
-   <button class="gold" type="button" onclick="closeModal()">ঠিক আছে</button>
-  </div>
- </div>`;
-}
-function closeModal(){document.getElementById('modalRoot').innerHTML=''}
+const APP_PIN='1499';
+function unlockApp(e){e.preventDefault();const v=(document.getElementById('pinInput').value||'').trim(),err=document.getElementById('lockErr');if(v===APP_PIN){document.getElementById('lockScreen').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');err.textContent=''}else{err.textContent='ভুল পিন! আবার চেষ্টা করুন।';document.getElementById('pinInput').value='';document.getElementById('pinInput').focus()}}
+function lockApp(){document.getElementById('pinInput').value='';document.getElementById('lockErr').textContent='';document.getElementById('appShell').classList.add('hidden');document.getElementById('lockScreen').classList.remove('hidden');renderOwnerPhoto()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!document.getElementById('appShell').classList.contains('hidden'))lockApp()});
 
-/* ================= মালিকের ছবি ================= */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const closeModal=()=>document.getElementById('modalRoot').innerHTML='';
+function toastModal(m){document.getElementById('modalRoot').innerHTML=`<div onclick="if(event.target===this)closeModal()" style="position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:16px;z-index:90"><div class="panel" style="width:min(360px,100%);text-align:center"><p style="margin:0 0 16px;font-size:17px;font-weight:850">${esc(m)}</p><button class="btn-3d b-gold" type="button" style="width:100%" onclick="closeModal()">ঠিক আছে</button></div></div>`}
+function confirmModal(m,cb){document.getElementById('modalRoot').innerHTML=`<div onclick="if(event.target===this)closeModal()" style="position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:90"><div class="panel" style="width:min(380px,100%);text-align:center"><h3 style="margin:0 0 10px;color:#fde047">নিশ্চিত করুন</h3><p style="margin:0 0 18px;font-size:16px">${esc(m)}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn-3d b-dark" type="button" onclick="closeModal()">বাতিল</button><button class="btn-3d b-coral" type="button" id="okBtn">মুছুন</button></div></div></div>`;document.getElementById('okBtn').onclick=()=>{closeModal();cb()}}
+
 const PHOTO_KEY='all_zazira_tailors_owner_photo_v1';
+const DEFAULT_OWNER_PHOTO='9a995dd9-bbb3-441b-b8a9-299767d336ed-1_all_7.jpg';
 const avatarEl=document.getElementById('ownerAvatar');
+const lockPhotoEl=document.getElementById('lockPhoto');
+const lockFallbackEl=document.getElementById('lockFallback');
+const aboutPhotoEl=document.getElementById('aboutPhoto');
+
 function renderOwnerPhoto(){
- const saved=localStorage.getItem(PHOTO_KEY);
- if(saved){avatarEl.src=saved;avatarEl.classList.remove('hidden')}
- else{avatarEl.classList.add('hidden')}
+ const s=localStorage.getItem(PHOTO_KEY)||DEFAULT_OWNER_PHOTO;
+ if(s){
+  avatarEl.src=s;avatarEl.classList.remove('hidden');
+  lockPhotoEl.src=s;lockPhotoEl.classList.remove('hidden');lockFallbackEl.classList.add('hidden');
+  if(aboutPhotoEl)aboutPhotoEl.src=s;
+ }else{
+  avatarEl.classList.add('hidden');
+  lockPhotoEl.classList.add('hidden');lockFallbackEl.classList.remove('hidden');
+ }
 }
-function handleOwnerPhoto(e){
- const file=e.target.files&&e.target.files[0];
- if(!file)return;
- const reader=new FileReader();
- reader.onload=()=>{
-  try{localStorage.setItem(PHOTO_KEY,reader.result);renderOwnerPhoto();toastModal('ছবি সেভ হয়েছে।')}
-  catch(err){toastModal('ছবির সাইজ বড় হওয়ায় সেভ করা যায়নি।')}
-  e.target.value='';
- };
- reader.readAsDataURL(file);
-}
+lockPhotoEl.onerror=()=>{lockPhotoEl.classList.add('hidden');lockFallbackEl.classList.remove('hidden')};
+avatarEl.onerror=()=>{avatarEl.classList.add('hidden')};
+function handleOwnerPhoto(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{localStorage.setItem(PHOTO_KEY,r.result);renderOwnerPhoto();toastModal('ছবি সেভ হয়েছে।')}catch{toastModal('ছবির সাইজ বড়।')}e.target.value=''};r.readAsDataURL(f)}
 renderOwnerPhoto();
 
-function getVal(id){return (document.getElementById(id)?.value||'').trim()}
-function setVal(id,v){const el=document.getElementById(id);if(el)el.value=v||''}
-
-/* ================= মাপের খাতা ================= */
 const KEY='all_zazira_tailors_customers_v1';
-const punjabi=['লম্বার মাপ','বডির মাপ','কাঁধের মাপ','লম্বার মাপ','হাতের মুড়ির মাপ','কলারের মাপ'];
+const punjabi=['লম্বার মাপ','বডির মাপ','কাঁধের মাপ','হাতের লম্বা','হাতের মুড়ির মাপ','কলারের মাপ'];
 const pajama=['লম্বা','কোমর','নিচের মুড়ি'];
-const STYLE_OPTIONS=[
- ['optKotiCollar','kotiCollar','কটি কলার'],
- ['optBenCollar','benCollar','বেন কলার'],
- ['optBtn3','btn3','৩ বোতাম'],
- ['optBtn4','btn4','৪ বোতাম'],
- ['optBtn6','btn6','৬ বোতাম']
-];
+const STYLE_OPTIONS=[['optKotiCollar','kotiCollar','কটি কলার'],['optBenCollar','benCollar','বেন কলার'],['optBtn3','btn3','৩ বোতাম'],['optBtn4','btn4','৪ বোতাম'],['optBtn6','btn6','৬ বোতাম']];
+const STATUS_META={new:['মাপ নেওয়া','st-new'],cut:['কাটিং','st-cut'],sew:['সেলাই','st-sew'],ready:['রেডি','st-ready'],done:['ডেলিভারড','st-done']};
 
-let customers=load(),editingId=null;
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(d)?d:[]}catch(e){return []}}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(customers));return true}catch(e){toastModal('ফোনে জায়গা না থাকায় তথ্য সেভ হয়নি।');return false}}
-function bn(n){return String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let customers=load(),editingId=null,activeStatusFilter='all';
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(d)?d:[]}catch{return[]}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(customers));return true}catch{toastModal('তথ্য সেভ হয়নি।');return false}}
+const getVal=id=>(document.getElementById(id)?.value||'').trim();
+const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||''};
 function makeFields(id,items){document.getElementById(id).innerHTML=items.map((x,i)=>`<div class="measure"><label for="${id}_${i}">${esc(x)}</label><input id="${id}_${i}" placeholder="মাপ" autocomplete="off"></div>`).join('')}
 makeFields('punjabiFields',punjabi);makeFields('pajamaFields',pajama);
-function values(id,items){return items.map((_,i)=>getVal(id+'_'+i))}
-function setValues(id,items,vals=[]){items.forEach((_,i)=>setVal(id+'_'+i,vals[i]||''))}
-function getWear(){return {punjabi:!!document.getElementById('wearPunjabi')?.checked,jubba:!!document.getElementById('wearJubba')?.checked,pajama:!!document.getElementById('wearPajama')?.checked,salwar:!!document.getElementById('wearSalwar')?.checked}}
-function setWear(w={}){document.getElementById('wearPunjabi').checked=!!w.punjabi;document.getElementById('wearJubba').checked=!!w.jubba;document.getElementById('wearPajama').checked=!!w.pajama;document.getElementById('wearSalwar').checked=!!w.salwar}
-function getStyleOpts(){const out={};STYLE_OPTIONS.forEach(([elId,key])=>{out[key]=!!document.getElementById(elId)?.checked});return out}
-function setStyleOpts(s={}){STYLE_OPTIONS.forEach(([elId,key])=>{document.getElementById(elId).checked=!!s[key]})}
-function show(section){
- document.getElementById('ledgerSection').classList.toggle('hidden',section!=='ledger');
- ['home','editor','detail'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==section));
- window.scrollTo({top:0,behavior:'smooth'});
-}
+const values=(id,items)=>items.map((_,i)=>getVal(id+'_'+i));
+const setValues=(id,items,vals=[])=>items.forEach((_,i)=>setVal(id+'_'+i,vals[i]||''));
+function appendQuickNote(t){const el=document.getElementById('notes');el.value=el.value?el.value+', '+t:t}
+
+function setNavActive(id){['navHome','navNew','navLedger','navBackup'].forEach(x=>document.getElementById(x).classList.toggle('active',x===id))}
+function show(sec){document.getElementById('ledgerSection').classList.toggle('hidden',sec!=='ledger');['home','editor','detail'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==sec));if(sec==='home')setNavActive('navHome');if(sec==='editor')setNavActive('navNew');if(sec==='ledger')setNavActive('navLedger');window.scrollTo({top:0,behavior:'smooth'})}
 function showHome(){editingId=null;show('home');renderList()}
-function newCustomer(){editingId=null;document.getElementById('customerForm').reset();setWear({});setStyleOpts({});setValues('punjabiFields',punjabi);setValues('pajamaFields',pajama);document.getElementById('editorTitle').textContent='নতুন কাস্টমার';show('editor');document.getElementById('name').focus()}
-function editCustomer(id){const c=customers.find(x=>x.id===id);if(!c)return;editingId=id;setVal('name',c.name);setVal('phone',c.phone);setVal('notes',c.notes);setWear(c.wear||{});setStyleOpts(c.styleOpts||{});setValues('punjabiFields',punjabi,c.punjabi||[]);setValues('pajamaFields',pajama,c.pajama||[]);document.getElementById('editorTitle').textContent='কাস্টমারের মাপ সংশোধন করুন';show('editor')}
-function saveCustomer(e){e.preventDefault();const now=new Date().toISOString();const old=customers.find(x=>x.id===editingId);const name=getVal('name');if(!name){toastModal('কাস্টমারের নাম লিখুন।');return}const c={id:editingId||('C'+Date.now()),name,phone:getVal('phone'),address:old?.address||'',wear:getWear(),styleOpts:getStyleOpts(),punjabi:values('punjabiFields',punjabi),pajama:values('pajamaFields',pajama),notes:getVal('notes'),created:old?.created||now,updated:now};if(old)customers=customers.map(x=>x.id===editingId?c:x);else customers.unshift(c);if(!persist())return;showHome();toastModal(old?'সংশোধিত মাপ সেভ হয়েছে।':'নতুন কাস্টমারের মাপ সেভ হয়েছে।')}
-function renderList(){
- const q=(document.getElementById('search').value||'').toLowerCase().trim();
- const list=customers.filter(c=>(String(c.name||'')+' '+String(c.phone||'')).toLowerCase().includes(q));
- document.getElementById('totalCount').textContent=bn(customers.length);
- const today=new Date().toDateString();
- document.getElementById('todayCount').textContent=bn(customers.filter(c=>new Date(c.created).toDateString()===today).length);
- const el=document.getElementById('customerList');
- if(!list.length){
-  el.innerHTML=customers.length
-   ?`<div class="panel" style="text-align:center;padding:24px"><div style="font-size:16px;font-weight:900;color:var(--gold)">কোনো মিল পাওয়া যায়নি</div></div>`
-   :`<div class="shop-card"><div class="shop-head"><div class="shop-at">AT</div><div><div class="shop-name">আল-জাজিরা পাঞ্জাবী টেইলার্স</div><div class="shop-prop">প্রোঃ সাজু আহমেদ · ০১৭৯৭-১৬১৩৬৪</div></div></div><div class="shop-addr">পাঞ্জাবী তোব স্পেশালিস্ট<br>১২২ রংমহল টাওয়ার , বন্দর বাজার, সিলেট।</div><div class="shop-foot"><button class="gold" type="button" onclick="newCustomer()">＋ প্রথম কাস্টমার যোগ করুন</button></div></div>`;
-  return;
- }
- el.innerHTML=list.map(c=>`<div class="card"><div class="cardhead"><div><div class="name">${esc(c.name)}</div><div class="meta">${esc(c.phone||'মোবাইল নম্বর দেওয়া হয়নি')} · ${bn(new Date(c.created).toLocaleDateString('en-GB'))}</div></div><span class="pill">ID: ${bn(customers.indexOf(c)+1)}</span></div><div class="cardbuttons"><button class="secondary" type="button" onclick="openDetail('${esc(c.id)}')">পৃষ্ঠা খুলুন</button><button class="gold" type="button" onclick="editCustomer('${esc(c.id)}')">এডিট</button><button class="wa" type="button" onclick="shareWhatsApp('${esc(c.id)}')">WhatsApp</button></div></div>`).join('');
-}
-function rows(title,items,vals){return `<div class="section-title">${title}</div>`+items.map((x,i)=>`<div class="detailrow"><span>${esc(x)}</span><b>${esc(vals?.[i]||'—')}</b></div>`).join('')}
-function getSelectedStyleLabels(c){const s=c.styleOpts||{};return STYLE_OPTIONS.filter(([,key])=>!!s[key]).map(([, ,label])=>label)}
-function buildShareText(c){
- const w=c.wear||{};
- const wearList=[['পাঞ্জাবি',w.punjabi],['জুব্বা',w.jubba],['পায়জামা',w.pajama],['সেলোয়ার',w.salwar]].filter(x=>x[1]).map(x=>x[0]).join(', ')||'—';
- const styleLabels=getSelectedStyleLabels(c);
- const styleText=styleLabels.length?styleLabels.map(x=>`✓ ${x}`).join(', '):'—';
- const pLines=punjabi.map((k,i)=>`• ${k}: ${(c.punjabi&&c.punjabi[i])||'—'}`).join('\n');
- const pjLines=pajama.map((k,i)=>`• ${k}: ${(c.pajama&&c.pajama[i])||'—'}`).join('\n');
- return ['*আল-জাজিরা পাঞ্জাবী টেইলার্স*','প্রোঃ মো: সাজু আহমেদ · ০১৭৯৭-১৬১৩৬৪','১২২, রংমহল টাওয়ার , বন্দর বাজার, সিলেট','---',`নাম: ${c.name||'—'}`,`মোবাইল: ${c.phone||'—'}`,`তারিখ: ${bn(new Date(c.created).toLocaleDateString('en-GB'))}`,`পোশাক: ${wearList}`,`কলার ও বোতাম: ${styleText}`,'','*পাঞ্জাবি / জুব্বা*',pLines,'','*পায়জামা / সেলোয়ার*',pjLines,'',`*নোট:* ${c.notes||'নেই'}`].join('\n');
-}
-function normalizePhone(phone){const digits=String(phone||'').replace(/\D/g,'');if(!digits)return '';if(digits.startsWith('880'))return digits;if(digits.startsWith('01')&&digits.length===11)return '88'+digits;return digits}
-function shareWhatsApp(id){const c=customers.find(x=>x.id===id);if(!c)return;const rawText=buildShareText(c);const phone=normalizePhone(c.phone);const url=phone?`https://wa.me/${phone}?text=${encodeURIComponent(rawText)}`:`https://wa.me/?text=${encodeURIComponent(rawText)}`;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(rawText).catch(()=>{})}window.open(url,'_blank','noopener,noreferrer')}
-function openDetail(id){const c=customers.find(x=>x.id===id);if(!c)return;const wear=c.wear||{};const selected=[['পাঞ্জাবি',wear.punjabi],['জুব্বা',wear.jubba],['পায়জামা',wear.pajama],['সেলোয়ার',wear.salwar]].filter(x=>x[1]).map(x=>`<span class="selected-tag">✓ ${x[0]}</span>`).join('')||'কোনো পোশাক নির্বাচন করা হয়নি';const styleTags=getSelectedStyleLabels(c).map(x=>`<span class="selected-tag gold-tag">✓ ${esc(x)}</span>`).join('')||'কোনো কলার বা বোতাম নির্বাচন করা হয়নি';document.getElementById('detailContent').innerHTML=`<div style="border-bottom:2px solid var(--gold);padding-bottom:13px"><div style="font-size:19px;font-weight:900;color:var(--gold)">আল-জাজিরা পাঞ্জাবী টেইলার্স</div><div class="muted">প্রোঃ সাজু আহমেদ · ০১৭৯৭-১৬১৩৬৪ · বন্দর বাজার, সিলেট</div></div><h2 style="margin:17px 0 5px;color:#fff">${esc(c.name)}</h2><div class="muted">মোবাইল: ${esc(c.phone||'—')}</div><div class="muted" style="margin-top:6px">মাপ নেওয়ার তারিখ: ${bn(new Date(c.created).toLocaleDateString('en-GB'))}</div><div class="section-title">নির্বাচিত পোশাক</div><div class="selected-tags">${selected}</div><div class="section-title">কলার ও বোতাম</div><div class="selected-tags">${styleTags}</div>${rows('পাঞ্জাবি / জুব্বা',punjabi,c.punjabi||[])}${rows('পায়জামা / সেলোয়ার',pajama,c.pajama||[])}<div class="section-title">নোট</div><div class="note">${esc(c.notes||'কোনো অতিরিক্ত বিবরণ নেই।')}</div>`;document.getElementById('waBtn').onclick=()=>shareWhatsApp(id);document.getElementById('editBtn').onclick=()=>editCustomer(id);document.getElementById('deleteBtn').onclick=()=>deleteCustomer(id);show('detail')}
-function deleteCustomer(id){const c=customers.find(x=>x.id===id);if(!c)return;confirmModal(c.name+'-এর পৃষ্ঠা স্থায়ীভাবে মুছে ফেলবেন?',()=>{customers=customers.filter(x=>x.id!==id);if(persist())showHome()})}
-function exportData(){const blob=new Blob([JSON.stringify(customers,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='AL-ZAZIRA-TAILORS-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function importData(e){const file=e.target.files&&e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const data=JSON.parse(r.result);if(!Array.isArray(data)||!data.every(x=>x&&x.id&&x.name))throw Error('invalid');confirmModal('ব্যাকআপের তথ্য বর্তমান খাতার সঙ্গে যোগ করবেন?',()=>{const map=new Map(customers.map(x=>[x.id,x]));data.forEach(x=>map.set(x.id,x));customers=[...map.values()];if(persist()){renderList();toastModal('ব্যাকআপ ফিরিয়ে আনা হয়েছে।')}})}catch(err){toastModal('ফাইলটি সঠিক ব্যাকআপ নয়।')}e.target.value=''};r.readAsText(file)}
+function setStatusFilter(st,btn){activeStatusFilter=st;document.querySelectorAll('#statusFilters .chip').forEach(b=>b.classList.toggle('active',b===btn));renderList()}
+
+function newCustomer(){editingId=null;document.getElementById('customerForm').reset();setVal('orderStatus','new');setValues('punjabiFields',punjabi);setValues('pajamaFields',pajama);document.getElementById('editorTitle').textContent='নতুন কাস্টমার';show('editor')}
+function editCustomer(id){const c=customers.find(x=>x.id===id);if(!c)return;editingId=id;setVal('name',c.name);setVal('phone',c.phone);setVal('orderStatus',c.status||'new');setVal('deliveryDate',c.deliveryDate||'');setVal('notes',c.notes);['wearPunjabi','wearJubba','wearPajama','wearSalwar'].forEach(k=>document.getElementById(k).checked=!!c.wear?.[k.replace('wear','').toLowerCase()]);STYLE_OPTIONS.forEach(([elId,k])=>document.getElementById(elId).checked=!!c.styleOpts?.[k]);setValues('punjabiFields',punjabi,c.punjabi||[]);setValues('pajamaFields',pajama,c.pajama||[]);document.getElementById('editorTitle').textContent='মাপ সংশোধন';show('editor')}
+
+function saveCustomer(e){e.preventDefault();const now=new Date().toISOString(),old=customers.find(x=>x.id===editingId),name=getVal('name');if(!name)return toastModal('কাস্টমারের নাম লিখুন।');const wear={punjabi:document.getElementById('wearPunjabi').checked,jubba:document.getElementById('wearJubba').checked,pajama:document.getElementById('wearPajama').checked,salwar:document.getElementById('wearSalwar').checked};const styleOpts={};STYLE_OPTIONS.forEach(([elId,k])=>styleOpts[k]=document.getElementById(elId).checked);const c={id:editingId||('C'+Date.now()),name,phone:getVal('phone'),status:getVal('orderStatus')||'new',deliveryDate:getVal('deliveryDate'),wear,styleOpts,punjabi:values('punjabiFields',punjabi),pajama:values('pajamaFields',pajama),notes:getVal('notes'),created:old?.created||now,updated:now};customers=old?customers.map(x=>x.id===editingId?c:x):[c,...customers];if(persist()){showHome();toastModal('মাপ সেভ হয়েছে।')}}
+
+function renderList(){const q=(document.getElementById('search').value||'').toLowerCase().trim(),list=customers.filter(c=>(String(c.name||'')+' '+String(c.phone||'')).toLowerCase().includes(q)&&(activeStatusFilter==='all'||(c.status||'new')===activeStatusFilter));document.getElementById('totalCount').textContent=bn(customers.length);document.getElementById('readyCount').textContent=bn(customers.filter(c=>c.status==='ready'||c.status==='done').length);const today=new Date().toDateString();document.getElementById('todayCount').textContent=bn(customers.filter(c=>new Date(c.created).toDateString()===today).length);const el=document.getElementById('customerList');if(!list.length){el.innerHTML='<div class="panel empty">কোনো কাস্টমার পাওয়া যায়নি।</div>';return}el.innerHTML=list.map(c=>{const[l,cls]=STATUS_META[c.status||'new']||STATUS_META.new;return`<div class="card"><div class="cardhead"><div><div class="name">${esc(c.name)}</div><div class="meta">${esc(c.phone||'মোবাইল নেই')}${c.deliveryDate?' · '+bn(c.deliveryDate):''}</div></div><div class="badges"><span class="st ${cls}">${l}</span><span class="pill">ID ${bn(customers.indexOf(c)+1)}</span></div></div><div class="cardbuttons"><button class="btn-3d b-dark" type="button" onclick="openDetail('${esc(c.id)}')">খুলুন</button><button class="btn-3d b-gold" type="button" onclick="editCustomer('${esc(c.id)}')">এডিট</button><button class="btn-3d b-emerald" type="button" onclick="shareWhatsApp('${esc(c.id)}')">WhatsApp</button></div></div>`}).join('')}
+
+const getWearList=c=>[['পাঞ্জাবি',c.wear?.punjabi],['জুব্বা',c.wear?.jubba],['পায়জামা',c.wear?.pajama],['সেলোয়ার',c.wear?.salwar]].filter(x=>x[1]).map(x=>x[0]);
+const getStyleList=c=>STYLE_OPTIONS.filter(([,k])=>!!c.styleOpts?.[k]).map(([, ,l])=>l);
+
+function buildShareText(c){const[l]=STATUS_META[c.status||'new']||STATUS_META.new;return['*আল-জাজিরা পাঞ্জাবী টেইলার্স*','প্রোঃ সাজু আহমেদ · ০১৭৯৭-১৬১৩৬৪','১২২ রংমহল টাওয়ার, বন্দর বাজার, সিলেট','---',`নাম: ${c.name}`,`মোবাইল: ${c.phone||'—'}`,`স্ট্যাটাস: ${l}`,c.deliveryDate?`ডেলিভারি: ${c.deliveryDate}`:'',`পোশাক: ${getWearList(c).join(', ')||'—'}`,`কলার/বোতাম: ${getStyleList(c).join(', ')||'—'}`,'','*পাঞ্জাবি / জুব্বা*',...punjabi.map((k,i)=>`• ${k}: ${c.punjabi?.[i]||'—'}`),'','*পায়জামা / সেলোয়ার*',...pajama.map((k,i)=>`• ${k}: ${c.pajama?.[i]||'—'}`),'',`*নোট:* ${c.notes||'নেই'}`].filter(Boolean).join('\n')}
+function normalizePhone(p){const d=String(p||'').replace(/\D/g,'');return!d?'':d.startsWith('880')?d:(d.startsWith('01')&&d.length===11)?'88'+d:d}
+function shareWhatsApp(id){const c=customers.find(x=>x.id===id);if(!c)return;const t=buildShareText(c),ph=normalizePhone(c.phone);window.open(ph?`https://wa.me/${ph}?text=${encodeURIComponent(t)}`:`https://wa.me/?text=${encodeURIComponent(t)}`,'_blank','noopener,noreferrer')}
+
+function downloadCardPng(id){const c=customers.find(x=>x.id===id);if(!c)return;const cv=document.createElement('canvas');cv.width=900;cv.height=1180;const ctx=cv.getContext('2d');const g=ctx.createLinearGradient(0,0,900,1180);g.addColorStop(0,'#0f4c3a');g.addColorStop(1,'#070b0a');ctx.fillStyle=g;ctx.fillRect(0,0,900,1180);ctx.strokeStyle='#fbbf24';ctx.lineWidth=5;ctx.strokeRect(28,28,844,1124);ctx.fillStyle='#fde68a';ctx.font='bold 42px system-ui';ctx.fillText('আল-জাজিরা পাঞ্জাবী টেইলার্স',64,105);ctx.fillStyle='#e2e8f0';ctx.font='24px system-ui';ctx.fillText('প্রোঃ সাজু আহমেদ · ০১৭৯৭-১৬১৩৬৪ · বন্দর বাজার, সিলেট',64,148);ctx.fillStyle='#fff';ctx.font='bold 36px system-ui';ctx.fillText(`কাস্টমার: ${c.name}`,64,230);ctx.fillStyle='#34d399';ctx.font='26px system-ui';ctx.fillText(`মোবাইল: ${c.phone||'—'} | ডেলিভারি: ${c.deliveryDate||'—'}`,64,274);let y=340;ctx.fillStyle='#fbbf24';ctx.font='bold 28px system-ui';ctx.fillText('পাঞ্জাবি / জুব্বা মাপ',64,y);y+=44;ctx.fillStyle='#fff';ctx.font='25px system-ui';punjabi.forEach((k,i)=>{ctx.fillText(`${k}: ${c.punjabi?.[i]||'—'}`,64,y);y+=42});y+=24;ctx.fillStyle='#fbbf24';ctx.font='bold 28px system-ui';ctx.fillText('পায়জামা / সেলোয়ার মাপ',64,y);y+=44;ctx.fillStyle='#fff';ctx.font='25px system-ui';pajama.forEach((k,i)=>{ctx.fillText(`${k}: ${c.pajama?.[i]||'—'}`,64,y);y+=42});y+=24;ctx.fillStyle='#fde68a';ctx.font='26px system-ui';ctx.fillText(`পোশাক: ${getWearList(c).join(', ')||'—'}`,64,y);y+=42;ctx.fillText(`কলার/বোতাম: ${getStyleList(c).join(', ')||'—'}`,64,y);y+=48;ctx.fillStyle='#cbd5e1';ctx.font='24px system-ui';ctx.fillText(`নোট: ${(c.notes||'নেই').slice(0,55)}`,64,y);const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=`${c.name}-map-card.png`;a.click();toastModal('রঙিন মাপ কার্ড ডাউনলোড হয়েছে।')}
+
+function openDetail(id){const c=customers.find(x=>x.id===id);if(!c)return;const[l,cls]=STATUS_META[c.status||'new']||STATUS_META.new;const w=getWearList(c).map(x=>`<span class="tag">✓ ${esc(x)}</span>`).join('')||'—';const s=getStyleList(c).map(x=>`<span class="tag g">✓ ${esc(x)}</span>`).join('')||'—';const rows=(t,a,v)=>`<div class="sec">${t}</div>`+a.map((x,i)=>`<div class="drow"><span>${esc(x)}</span><b>${esc(v?.[i]||'—')}</b></div>`).join('');document.getElementById('detailContent').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:12px"><div><div style="font-size:20px;font-weight:950;color:var(--gold)">আল-জাজিরা পাঞ্জাবী টেইলার্স</div><div class="muted">প্রোঃ সাজু আহমেদ · ০১৭৯৭-১৬১৩৬৪</div></div><span class="st ${cls}">${l}</span></div><h2 style="margin:14px 0 4px;font-size:24px">${esc(c.name)}</h2><div class="muted">মোবাইল: ${esc(c.phone||'—')}${c.deliveryDate?' · ডেলিভারি: '+esc(c.deliveryDate):''}</div><div class="sec">পোশাক</div><div class="tags">${w}</div><div class="sec">কলার ও বোতাম</div><div class="tags">${s}</div>${rows('পাঞ্জাবি / জুব্বা',punjabi,c.punjabi)}${rows('পায়জামা / সেলোয়ার',pajama,c.pajama)}<div class="sec">নোট</div><div class="note">${esc(c.notes||'নেই')}</div>`;document.getElementById('cardPngBtn').onclick=()=>downloadCardPng(id);document.getElementById('waBtn').onclick=()=>shareWhatsApp(id);document.getElementById('editBtn').onclick=()=>editCustomer(id);document.getElementById('deleteBtn').onclick=()=>confirmModal(c.name+'-এর মাপ মুছবেন?',()=>{customers=customers.filter(x=>x.id!==id);if(persist())showHome()});show('detail')}
+
+function exportData(){const payload={customers,ledger:db,books,shopNotes,exportedAt:new Date().toISOString()};const b=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='AL-ZAZIRA-TAILORS-FULL-BACKUP.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function importData(e){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d)){customers=d;persist();renderList()}else if(d&&typeof d==='object'){if(Array.isArray(d.customers)){customers=d.customers;persist();renderList()}if(Array.isArray(d.ledger)){db=d.ledger;persistLedger()}if(d.books&&typeof d.books==='object'){books=d.books;saveBooks()}if(Array.isArray(d.shopNotes)){shopNotes=d.shopNotes;saveShopNotes()}}else throw 0;toastModal('ব্যাকআপ ফিরিয়ে আনা হয়েছে।')}catch{toastModal('সঠিক ব্যাকআপ ফাইল নয়।')}e.target.value=''};r.readAsText(f)}
 renderList();
 
-/* ================= হিসাবের পাতা ================= */
-function openLedgerApp(){
- show('ledger');
- updateLedgerStats();
- showLedgerPage('homePage');
-}
-const LEDGER_KEY='zazira_enterprise_v3';
-let db=[];try{let d=JSON.parse(localStorage.getItem(LEDGER_KEY)||'null');if(Array.isArray(d))db=d;}catch(e){}
-let selected=null;
-const labels={plus:'আমি তার কাছ থেকে পাবো',minus:'সে আমার কাছ থেকে পাবে',debt:'আমি তাকে টাকা দেব',paid:'আমি তাকে টাকা পরিশোধ করেছি'};
+const LEDGER_KEY='zazira_enterprise_v3';let db=[];try{const d=JSON.parse(localStorage.getItem(LEDGER_KEY)||'null');if(Array.isArray(d))db=d}catch{}
+let selected=null;const labels={plus:'আমি তার কাছ থেকে টাকা পাবো',minus:'সে আমার কাছ থেকে টাকা পাবে',debt:'আমি তার কাছে টাকা পাবো না — আমি তাকে টাকা দেব',paid:'আমি তাকে টাকা পরিশোধ করেছি (আমার দেনা কমবে)'};
 const money=n=>'৳ '+Math.abs(Number(n)||0).toLocaleString('bn-BD',{maximumFractionDigits:2});
-const ledgerNow=()=>{let d=new Date();return {date:d.toLocaleDateString('en-CA'),time:d.toTimeString().slice(0,5)}};
+const ledgerNow=()=>{const d=new Date();return{date:d.toLocaleDateString('en-CA'),time:d.toTimeString().slice(0,5)}};
 document.getElementById('ledgerToday').textContent=new Date().toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'});
-function showLedgerPage(id){['homePage','addPage','peoplePage','detailPage','backupPage','aboutPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='peoplePage')renderPeople()}
+function openLedgerApp(){show('ledger');updateLedgerStats();showLedgerPage('homePage')}
+function openLedgerBackup(){openLedgerApp();showLedgerPage('backupPage');setNavActive('navBackup')}
+function showLedgerPage(id){['homePage','addPage','peoplePage','detailPage','booksPage','backupPage','aboutPage'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));if(id==='peoplePage')renderPeople();if(id==='booksPage')renderBookEntries();if(id==='aboutPage'){renderOwnerPhoto();renderShopNotes()}}
 function goLedgerHome(){selected=null;showLedgerPage('homePage')}
-function ledgerBalance(p){return (p.transactions||[]).reduce((s,t)=>s+(t.type==='plus'?Number(t.amount):t.type==='minus'?-Number(t.amount):t.type==='debt'?-Number(t.amount):t.type==='paid'?Number(t.amount):0),0)}
-function persistLedger(){try{localStorage.setItem(LEDGER_KEY,JSON.stringify(db));updateLedgerStats();renderPeople()}catch(e){toastModal('ডাটা সংরক্ষণ করা যায়নি।')}}
-function updateLedgerStats(){let r=0,d=0;db.forEach(p=>{let b=ledgerBalance(p);if(b>=0)r+=b;else d+=Math.abs(b)});document.getElementById('receivable').textContent=money(r);document.getElementById('payable').textContent=money(d);document.getElementById('peopleCount').textContent=db.length.toLocaleString('bn-BD')+' জন'}
-function avatar(el,p){el.innerHTML='';if(p.photo){let im=document.createElement('img');im.src=p.photo;im.alt=p.name;el.append(im)}else el.textContent=(p.name||'?').trim().charAt(0)}
-function imageData(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');if(!file.type.startsWith('image/'))return reject(Error());let r=new FileReader();r.onerror=reject;r.onload=()=>{let im=new Image();im.onerror=reject;im.onload=()=>{let s=Math.min(1,550/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.76))};im.src=r.result};r.readAsDataURL(file)})}
-async function addPerson(){let name=document.getElementById('personName').value.trim();if(!name)return toastModal('নাম লিখুন');try{let photo=await imageData(document.getElementById('newPhoto').files[0]);db.push({id:Date.now(),name,phone:document.getElementById('phone').value.trim(),address:document.getElementById('address').value.trim(),photo,transactions:[]});persistLedger();['personName','phone','address','newPhoto'].forEach(x=>document.getElementById(x).value='');toastModal('ব্যক্তি সংরক্ষণ হয়েছে');goLedgerHome()}catch(e){toastModal('ছবি যোগ করা যায়নি')}}
-
-function deletePersonById(id, afterDelete){
- const p=db.find(x=>x.id===id);
- if(!p)return;
- confirmModal(`${p.name}-এর সব হিসাব মুছে ফেলবেন?`,()=>{
-  db=db.filter(x=>x.id!==id);
-  if(selected===id)selected=null;
-  persistLedger();
-  if(typeof afterDelete==='function')afterDelete();
-  toastModal('হিসাব মুছে ফেলা হয়েছে।');
- });
-}
-
-function renderPeople(){
- let q=(document.getElementById('ledgerSearch')?.value||'').toLowerCase();
- let list=db.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.phone||'').includes(q));
- let el=document.getElementById('peopleList');
- el.innerHTML='';
- document.getElementById('shownCount').textContent=list.length.toLocaleString('bn-BD')+' জন';
- if(!list.length){el.innerHTML='<div class="empty">কোনো ব্যক্তি পাওয়া যায়নি।</div>';return}
- list.forEach(p=>{
-  let b=ledgerBalance(p),d=document.createElement('div');
-  d.className='person';
-  let a=document.createElement('div');a.className='avatar';avatar(a,p);
-  let inf=document.createElement('div');inf.className='pinfo';
-  let n=document.createElement('b');n.textContent=p.name;
-  let s=document.createElement('small');s.textContent=p.phone||'মোবাইল নম্বর নেই';
-  inf.append(n,s);
-  let v=document.createElement('div');v.className='pbal '+(b>=0?'pos':'neg');
-  v.textContent=(b>=0?'আমি পাবো ':'আমি দেব ')+money(b);
-  let acts=document.createElement('div');acts.className='person-row-actions';
-  let delBtn=document.createElement('button');delBtn.type='button';delBtn.className='danger';delBtn.textContent='মুছুন';
-  delBtn.onclick=(ev)=>{ev.stopPropagation();deletePersonById(p.id)};
-  acts.append(delBtn);
-  d.append(a,inf,v,acts);
-  d.onclick=()=>openPerson(p.id);
-  el.append(d);
- })
-}
-function openPerson(id){selected=id;let n=ledgerNow();document.getElementById('date').value=n.date;document.getElementById('time').value=n.time;showLedgerPage('detailPage');showPerson()}
-function showPerson(){let p=db.find(x=>x.id===selected);if(!p)return goLedgerHome();document.getElementById('personTitle').textContent=p.name;document.getElementById('personInfo').textContent=[p.phone,p.address].filter(Boolean).join(' • ')||'অতিরিক্ত তথ্য নেই';avatar(document.getElementById('detailAvatar'),p);let b=ledgerBalance(p);document.getElementById('balanceLabel').textContent=b>=0?'আমি তার কাছ থেকে পাবো':'সে আমার কাছ থেকে পাবে';document.getElementById('balance').textContent=money(b);document.getElementById('balance').style.color=b>=0?'var(--green)':'#ff7b74';let h=document.getElementById('history');h.innerHTML='';let arr=[...(p.transactions||[])].sort((a,b)=>b.id-a.id);document.getElementById('historyEmpty').classList.toggle('hidden',arr.length>0);arr.forEach(t=>{let tr=document.createElement('tr');let dt=document.createElement('td');dt.textContent=(t.date||'')+' '+(t.time||'');let ty=document.createElement('td');ty.textContent=(labels[t.type]||t.type)+(t.note?' — '+t.note:'');let am=document.createElement('td');am.textContent=money(t.amount);let ac=document.createElement('td'),bt=document.createElement('button');bt.type='button';bt.className='danger';bt.textContent='মুছুন';bt.onclick=()=>deleteTransaction(t.id);ac.append(bt);tr.append(dt,ty,am,ac);h.append(tr)})}
-function addTransaction(){let p=db.find(x=>x.id===selected),amount=Number(document.getElementById('amount').value),date=document.getElementById('date').value,time=document.getElementById('time').value;if(!p||!date||!time||!Number.isFinite(amount)||amount<=0)return toastModal('তারিখ, সময় ও সঠিক টাকার পরিমাণ লিখুন');p.transactions.push({id:Date.now(),date,time,type:document.getElementById('type').value,amount,note:document.getElementById('note').value.trim()});document.getElementById('amount').value='';document.getElementById('note').value='';let n=ledgerNow();document.getElementById('date').value=n.date;document.getElementById('time').value=n.time;persistLedger();showPerson();toastModal('লেনদেন সংরক্ষণ হয়েছে')}
-function deleteTransaction(id){confirmModal('এই লেনদেন মুছবেন?',()=>{let p=db.find(x=>x.id===selected);if(!p)return;p.transactions=p.transactions.filter(t=>t.id!==id);persistLedger();showPerson()})}
-function editPerson(){let p=db.find(x=>x.id===selected),r=document.getElementById('modalRoot');r.innerHTML=`<div onclick="if(event.target===this)closeModal()" style="position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:15px;z-index:50"><div class="panel" style="width:min(430px,100%)"><h3 style="color:var(--gold);margin:0 0 8px">প্রোফাইল সম্পাদনা</h3><label>নাম</label><input id="editName"><label>মোবাইল</label><input id="editPhone"><label>ঠিকানা</label><input id="editAddress"><label>নতুন ছবি (ঐচ্ছিক)</label><input id="editPhoto" type="file" accept="image/*"><div class="actions"><button class="secondary" type="button" onclick="closeModal()">বাতিল</button><button class="primary" type="button" onclick="saveEdit()">সংরক্ষণ</button></div></div></div>`;document.getElementById('editName').value=p.name;document.getElementById('editPhone').value=p.phone||'';document.getElementById('editAddress').value=p.address||''}
-async function saveEdit(){let p=db.find(x=>x.id===selected),n=document.getElementById('editName').value.trim();if(!n)return toastModal('নাম লিখুন');try{let f=document.getElementById('editPhoto').files[0];p.name=n;p.phone=document.getElementById('editPhone').value.trim();p.address=document.getElementById('editAddress').value.trim();if(f)p.photo=await imageData(f);persistLedger();showPerson();closeModal()}catch(e){toastModal('ছবি সংরক্ষণ করা যায়নি')}}
-function deletePerson(){if(selected==null)return;deletePersonById(selected,()=>goLedgerHome())}
-function shareLedgerWhatsApp(){let p=db.find(x=>x.id===selected),b=ledgerBalance(p),msg='ALL ZAZIRA TAILORS\nব্যক্তির হিসাব\nনাম: '+p.name+'\nমোবাইল: '+(p.phone||'—')+'\n\nলেনদেন:\n';p.transactions.forEach(t=>msg+=(t.date||'')+' '+(t.time||'')+' | '+(labels[t.type]||t.type)+' | '+money(t.amount)+(t.note?' | '+t.note:'')+'\n');msg+='\n'+(b>=0?'আমি তার কাছ থেকে পাবো: ':'সে আমার কাছ থেকে পাবে: ')+money(b);window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
-function printPerson(){let p=db.find(x=>x.id===selected),b=ledgerBalance(p),rowsHtml=p.transactions.map(t=>`<tr><td>${esc(t.date)} ${esc(t.time)}</td><td>${esc(labels[t.type]||t.type)}</td><td>${money(t.amount)}</td><td>${esc(t.note)}</td></tr>`).join(''),w=window.open('','_blank');if(!w)return toastModal('ব্রাউজারে পপআপ অনুমতি দিন');w.document.write(`<!doctype html><html lang="bn"><meta charset="utf-8"><title>কাস্টমার হিসাব</title><style>body{font-family:Arial;padding:24px}h2{text-align:center}table{width:100%;border-collapse:collapse}td,th{padding:9px;border:1px solid #ddd;text-align:left}</style><h2>ALL ZAZIRA TAILORS</h2><h3>নাম: ${esc(p.name)}</h3><p>মোবাইল: ${esc(p.phone)}</p><h3>${b>=0?'আমি তার কাছ থেকে পাবো: ':'সে আমার কাছ থেকে পাবে: '}${money(b)}</h3><table><tr><th>তারিখ ও সময়</th><th>লেনদেন</th><th>টাকা</th><th>বিবরণ</th></tr>${rowsHtml}</table></html>`);w.document.close();w.focus();w.print()}
-function backupLedger(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='ALL-ZAZIRA-TAILORS-LEDGER-BACKUP.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function restoreLedger(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d)||!d.every(p=>typeof p.name==='string'&&Array.isArray(p.transactions)))throw Error();confirmModal('বর্তমান হিসাবের বদলে ব্যাকআপ ফিরিয়ে আনবেন?',()=>{db=d;persistLedger();goLedgerHome();toastModal('ব্যাকআপ ফিরিয়ে আনা হয়েছে')})}catch(x){toastModal('সঠিক ব্যাকআপ ফাইল নয়')}e.target.value=''};r.readAsText(f)}
+function ledgerBalance(p){return(p.transactions||[]).reduce((s,t)=>s+(t.type==='plus'?Number(t.amount):(t.type==='minus'||t.type==='debt')?-Number(t.amount):t.type==='paid'?Number(t.amount):0),0)}
+function persistLedger(){try{localStorage.setItem(LEDGER_KEY,JSON.stringify(db));updateLedgerStats();renderPeople()}catch{toastModal('ডাটা সেভ হয়নি।')}}
+function updateLedgerStats(){let r=0,d=0;db.forEach(p=>{const b=ledgerBalance(p);if(b>=0)r+=b;else d+=Math.abs(b)});document.getElementById('receivable').textContent=money(r);document.getElementById('payable').textContent=money(d);document.getElementById('peopleCount').textContent=bn(db.length)+' জন'}
+function avatar(el,p){el.innerHTML='';if(p.photo){const im=document.createElement('img');im.src=p.photo;im.alt=p.name;el.append(im)}else el.textContent=(p.name||'?').trim().charAt(0)}
+function imageData(f){return new Promise((res,rej)=>{if(!f)return res('');if(!f.type.startsWith('image/'))return rej();const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const s=Math.min(1,550/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.76))};im.src=r.result};r.readAsDataURL(f)})}
+async function addPerson(){const name=document.getElementById('personName').value.trim();if(!name)return toastModal('নাম লিখুন');try{const photo=await imageData(document.getElementById('newPhoto').files[0]);db.push({id:Date.now(),name,phone:document.getElementById('personPhone').value.trim(),address:document.getElementById('address').value.trim(),photo,transactions:[]});persistLedger();['personName','personPhone','address','newPhoto'].forEach(x=>document.getElementById(x).value='');toastModal('ব্যক্তি সংরক্ষণ হয়েছে');goLedgerHome()}catch{toastModal('ছবি যোগ করা যায়নি')}}
+function renderPeople(){const q=(document.getElementById('ledgerSearch')?.value||'').toLowerCase(),list=db.filter(p=>(p.name||'').toLowerCase().includes(q)||(p.phone||'').includes(q)),el=document.getElementById('peopleList');el.innerHTML='';document.getElementById('shownCount').textContent=bn(list.length)+' জন';if(!list.length){el.innerHTML='<div class="empty">কোনো ব্যক্তি পাওয়া যায়নি।</div>';return}list.forEach(p=>{const b=ledgerBalance(p),d=document.createElement('div');d.className='person';const a=document.createElement('div');a.className='avatar';avatar(a,p);const inf=document.createElement('div');inf.className='pinfo';inf.innerHTML=`<b>${esc(p.name)}</b><small>${esc(p.phone||'মোবাইল নম্বর নেই')}${p.address?' · '+esc(p.address):''}</small>`;const v=document.createElement('div');v.className='pbal '+(b>=0?'pos':'neg');v.textContent=(b>=0?'আমি পাবো ':'আমি দেব ')+money(b);d.append(a,inf,v);d.onclick=()=>openPerson(p.id);el.append(d)})}
+function openPerson(id){selected=id;const n=ledgerNow();document.getElementById('date').value=n.date;document.getElementById('time').value=n.time;showLedgerPage('detailPage');showPerson()}
+function showPerson(){const p=db.find(x=>x.id===selected);if(!p)return goLedgerHome();document.getElementById('personTitle').textContent=p.name;document.getElementById('personInfo').textContent=[p.phone,p.address].filter(Boolean).join(' • ')||'অতিরিক্ত তথ্য নেই';avatar(document.getElementById('detailAvatar'),p);const b=ledgerBalance(p);document.getElementById('balanceLabel').textContent=b>=0?'আমি তার কাছ থেকে পাবো':'আমি তাকে টাকা দেব';document.getElementById('balance').textContent=money(b);document.getElementById('balance').style.color=b>=0?'#4ade80':'#fb7185';const h=document.getElementById('history');h.innerHTML='';const arr=[...(p.transactions||[])].sort((a,b)=>b.id-a.id);document.getElementById('historyEmpty').classList.toggle('hidden',arr.length>0);arr.forEach(t=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${esc(t.date)} ${esc(t.time)}</td><td>${esc(labels[t.type]||t.type)}</td><td>${esc(t.note||'—')}</td><td>${money(t.amount)}</td><td></td>`;const bt=document.createElement('button');bt.type='button';bt.className='btn-3d b-coral';bt.style.padding='8px 11px';bt.style.fontSize='12.5px';bt.textContent='মুছুন';bt.onclick=()=>deleteTransaction(t.id);tr.lastChild.append(bt);h.append(tr)})}
+function addTransaction(){const p=db.find(x=>x.id===selected),amount=Number(document.getElementById('amount').value),date=document.getElementById('date').value,time=document.getElementById('time').value;if(!p||!date||!time||!Number.isFinite(amount)||amount<=0)return toastModal('তারিখ, সময় ও সঠিক টাকার পরিমাণ লিখুন');p.transactions.push({id:Date.now(),date,time,type:document.getElementById('type').value,amount,note:document.getElementById('note').value.trim()});document.getElementById('amount').value='';document.getElementById('note').value='';const n=ledgerNow();document.getElementById('date').value=n.date;document.getElementById('time').value=n.time;persistLedger();showPerson();toastModal('লেনদেন সংরক্ষণ হয়েছে')}
+function deleteTransaction(id){confirmModal('এই লেনদেন মুছবেন?',()=>{const p=db.find(x=>x.id===selected);if(!p)return;p.transactions=p.transactions.filter(t=>t.id!==id);persistLedger();showPerson()})}
+function editPerson(){const p=db.find(x=>x.id===selected);document.getElementById('modalRoot').innerHTML=`<div onclick="if(event.target===this)closeModal()" style="position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:15px;z-index:90"><div class="panel" style="width:min(430px,100%)"><h3 style="color:#fde047;margin:0 0 8px">প্রোফাইল সম্পাদনা</h3><label>নাম</label><input id="editName"><label>মোবাইল</label><input id="editPhone"><label>ঠিকানা</label><input id="editAddress"><label class="filelabel">নতুন ছবি<input id="editPhoto" type="file" accept="image/*"></label><div class="block-grid"><button class="btn-3d b-dark" type="button" onclick="closeModal()">বাতিল</button><button class="btn-3d b-emerald" type="button" onclick="saveEdit()">সংরক্ষণ</button></div></div></div>`;document.getElementById('editName').value=p.name;document.getElementById('editPhone').value=p.phone||'';document.getElementById('editAddress').value=p.address||''}
+async function saveEdit(){const p=db.find(x=>x.id===selected),n=document.getElementById('editName').value.trim();if(!n)return toastModal('নাম লিখুন');const f=document.getElementById('editPhoto').files[0];p.name=n;p.phone=document.getElementById('editPhone').value.trim();p.address=document.getElementById('editAddress').value.trim();if(f)p.photo=await imageData(f);persistLedger();showPerson();closeModal()}
+function deletePerson(){const p=db.find(x=>x.id===selected);if(!p)return;confirmModal(`${p.name}-এর সব হিসাব মুছবেন?`,()=>{db=db.filter(x=>x.id!==selected);selected=null;persistLedger();goLedgerHome()})}
+function shareLedgerWhatsApp(){const p=db.find(x=>x.id===selected),b=ledgerBalance(p);let msg=`ALL ZAZIRA TAILORS\nনাম: ${p.name}\nমোবাইল: ${p.phone||'—'}\nঠিকানা: ${p.address||'—'}\n\n`;p.transactions.forEach(t=>msg+=`${t.date} ${t.time} | ${labels[t.type]||t.type} | ${money(t.amount)}${t.note?' | '+t.note:''}\n`);msg+=`\n${b>=0?'আমি পাবো: ':'আমি দেব: '}${money(b)}`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
+function printPerson(){const p=db.find(x=>x.id===selected),b=ledgerBalance(p),rows=p.transactions.map(t=>`<tr><td>${esc(t.date)} ${esc(t.time)}</td><td>${esc(labels[t.type]||t.type)}</td><td>${esc(t.note||'—')}</td><td>${money(t.amount)}</td></tr>`).join(''),w=window.open('','_blank');if(!w)return toastModal('পপআপ অনুমতি দিন');w.document.write(`<!doctype html><html lang="bn"><meta charset="utf-8"><title>হিসাব</title><style>body{font-family:Arial;padding:24px}table{width:100%;border-collapse:collapse}td,th{padding:9px;border:1px solid #ddd}</style><h2>ALL ZAZIRA TAILORS</h2><p>নাম: ${esc(p.name)} | মোবাইল: ${esc(p.phone||'—')} | ঠিকানা: ${esc(p.address||'—')}</p><h3>${b>=0?'আমি পাবো: ':'আমি দেব: '}${money(b)}</h3><table><tr><th>তারিখ</th><th>ধরন</th><th>বিবরণ</th><th>টাকা</th></tr>${rows}</table></html>`);w.document.close();w.print()}
+function backupLedger(){exportData()}
+function restoreLedger(e){importData(e)}
 updateLedgerStats();
+
+const BOOKS_KEY='zazira_separate_books_v1';
+const BOOK_NAMES={thread:'সুতার দোকান',tea:'চায়ের হিসাব',trim:'বোতাম ও বকরম',bill:'ভাড়া ও বিদ্যুৎ',personal:'ব্যক্তিগত হিসাব'};
+let books={thread:[],tea:[],trim:[],bill:[],personal:[]};
+try{const savedB=JSON.parse(localStorage.getItem(BOOKS_KEY)||'null');if(savedB&&typeof savedB==='object')books={...books,...savedB}}catch{}
+let activeBook='thread';
+function saveBooks(){try{localStorage.setItem(BOOKS_KEY,JSON.stringify(books))}catch{}}
+function selectBook(key,btn){activeBook=key;document.querySelectorAll('#bookTabs .book-tab').forEach(b=>b.classList.toggle('active',b===btn));renderBookEntries()}
+function addBookEntry(){const date=document.getElementById('bookDate').value||ledgerNow().date;const amount=Number(document.getElementById('bookAmount').value||0);const item=(document.getElementById('bookItem').value||'').trim();const note=(document.getElementById('bookNote').value||'').trim();if(!item)return toastModal('দোকান বা আইটেমের নাম লিখুন');if(!Number.isFinite(amount)||amount<0)return toastModal('সঠিক টাকা লিখুন');books[activeBook].unshift({id:Date.now(),date,amount,item,note});saveBooks();document.getElementById('bookAmount').value='';document.getElementById('bookItem').value='';document.getElementById('bookNote').value='';renderBookEntries();toastModal(`${BOOK_NAMES[activeBook]}-এ লেখা হয়েছে।`)}
+function deleteBookEntry(id){confirmModal('এই এন্ট্রিটি মুছবেন?',()=>{books[activeBook]=books[activeBook].filter(x=>x.id!==id);saveBooks();renderBookEntries()})}
+function copyBookSummary(){const list=books[activeBook]||[];const total=list.reduce((s,x)=>s+(Number(x.amount)||0),0);const lines=list.map(x=>`• ${x.date} | ${x.item}: ${money(x.amount)}${x.note?' ('+x.note+')':''}`).join('\n');navigator.clipboard?.writeText(`${BOOK_NAMES[activeBook]}\nমোট: ${money(total)}\n\n${lines}`).catch(()=>{});toastModal('হিসাব কপি হয়েছে।')}
+function renderBookEntries(){if(!document.getElementById('bookDate').value)document.getElementById('bookDate').value=ledgerNow().date;const list=books[activeBook]||[];const total=list.reduce((s,x)=>s+(Number(x.amount)||0),0);document.getElementById('bookTitleLabel').textContent=`${BOOK_NAMES[activeBook]} — মোট হিসাব (${bn(list.length)}টি এন্ট্রি)`;document.getElementById('bookTotal').textContent=money(total);const el=document.getElementById('bookEntriesList');if(!list.length){el.innerHTML='<div class="empty">এই খাতায় এখনো কোনো হিসাব নেই।</div>';return}el.innerHTML=list.map(x=>`<div class="book-entry"><div class="book-entry-top"><div><b>${esc(x.item)}</b><div class="muted">${esc(x.date)}</div></div><div class="book-amt">${money(x.amount)}</div></div><p>${esc(x.note||'কোনো অতিরিক্ত নোট নেই')}</p><button class="btn-3d b-coral" type="button" style="padding:9px 12px;font-size:13px" onclick="deleteBookEntry(${x.id})">মুছুন</button></div>`).join('')}
+
+const SHOP_NOTES_KEY='zazira_shop_notes_v1';
+let shopNotes=[];try{const n=JSON.parse(localStorage.getItem(SHOP_NOTES_KEY)||'[]');if(Array.isArray(n))shopNotes=n}catch{}
+function saveShopNotes(){try{localStorage.setItem(SHOP_NOTES_KEY,JSON.stringify(shopNotes))}catch{}}
+function addShopNote(){const title=(document.getElementById('shopNoteTitle').value||'').trim()||'নোট';const body=(document.getElementById('shopNoteBody').value||'').trim();if(!body)return toastModal('বিস্তারিত লেখা দিন');shopNotes.unshift({id:Date.now(),title,body,at:new Date().toLocaleDateString('bn-BD')});saveShopNotes();document.getElementById('shopNoteTitle').value='';document.getElementById('shopNoteBody').value='';renderShopNotes();toastModal('নোট সেভ হয়েছে।')}
+function copyShopNote(id){const n=shopNotes.find(x=>x.id===id);if(!n)return;navigator.clipboard?.writeText(`${n.title}\n${n.body}`).catch(()=>{});toastModal('নোট কপি হয়েছে।')}
+function deleteShopNote(id){confirmModal('এই নোটটি মুছবেন?',()=>{shopNotes=shopNotes.filter(x=>x.id!==id);saveShopNotes();renderShopNotes()})}
+function renderShopNotes(){const el=document.getElementById('shopNotesList');if(!el)return;if(!shopNotes.length){el.innerHTML='<div class="empty">কোনো নোট সেভ করা নেই।</div>';return}el.innerHTML=shopNotes.map(n=>`<div class="note-item"><b>${esc(n.title)} <span class="muted">· ${esc(n.at)}</span></b><p>${esc(n.body)}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn-3d b-sky" type="button" onclick="copyShopNote(${n.id})">কপি</button><button class="btn-3d b-coral" type="button" onclick="deleteShopNote(${n.id})">মুছুন</button></div></div>`).join('')}
+function convertYardToMeter(){const y=parseFloat(document.getElementById('yardInput').value);document.getElementById('meterInput').value=Number.isFinite(y)?(y*0.9144).toFixed(2):''}
+function convertMeterToYard(){const m=parseFloat(document.getElementById('meterInput').value);document.getElementById('yardInput').value=Number.isFinite(m)?(m/0.9144).toFixed(2):''}
+
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 </script>
 </body>
 </html>
